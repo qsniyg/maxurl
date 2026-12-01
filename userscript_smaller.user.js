@@ -7861,6 +7861,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		mouseover_allow_popup_when_fullscreen: false,
 		//mouseover_support_pointerevents_none: false,
 		mouseover_find_els_mode: "hybrid",
+		popup_reset_pointerevents: true,
 		popup_allow_cache: true,
 		popup_cache_duration: 30,
 		popup_cache_itemlimit: 20,
@@ -10755,6 +10756,16 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				"full": "This will result in a much higher CPU load for websites such as Facebook, and will occasionally return the wrong element.\nUse this option with caution."
 			},
 			//advanced: true, // Commenting this out because the option is important
+			category: "popup",
+			subcategory: "source"
+		},
+		popup_reset_pointerevents: {
+			name: "Modify styles when finding elements",
+			description: "Temporarily resets styles that can hinder IMU from finding the media element. This will not affect the flow of the website.",
+			requires: {
+				mouseover: true
+			},
+			advanced: true,
 			category: "popup",
 			subcategory: "source"
 		},
@@ -21533,6 +21544,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "hscicdn.com" && /^img[0-9]*\./.test(domain)) ||
 			domain === "media-catalog.giglio.com" ||
 			(domain === "media.truereligion.com" && /\/image\/+upload\//.test(src)) ||
+			(domain === "media.rolex.com" && /\/image\/+upload\//.test(src)) ||
 			domain === "resource.logitechg.com") {
 			newsrc = src
 				.replace(/%2C/g, ",")
@@ -23415,8 +23427,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "townnews.com" && domain.match(/bloximages\..*vip\.townnews\.com/)) ||
 			domain === "steamuserimages-a.akamaihd.net" ||
 			(domain_nosub === "pressassociation.io" && domain.match(/\.assets\.pressassociation\.io$/)) ||
-			domain === "media.immediate.co.uk" ||
-			domain === "images.immediate.co.uk" ||
 			domain === "media.npr.org" ||
 			domain === "assets.teamrock.com" ||
 			(domain_nosub === "woopic.com" && domain.match(/^media[0-9]\.woopic\.com/)) ||
@@ -23957,6 +23967,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain === "cdn.f1connect.net" && /:\/\/[^/]+\/+photo\//.test(src)) ||
 			(domain === "media.soliver.com" && /:\/\/[^/]+\/+i\//.test(src)) ||
 			(domain === "assets-labs.zeta-ai.io" && string_indexof(src, "/assets/") >= 0) ||
+			domain === "cdn.cosmos.so" ||
+			(domain === "img.bdg.com" && /\/uploads\/+image\//.test(src)) ||
 			src.match(/\/demandware\.static\//) ||
 			src.match(/\?i10c=[^/]*$/) ||
 			/^[a-z]+:\/\/[^?]*\/wp(?:-content\/+(?:uploads|blogs.dir)|\/+uploads)\//.test(src)
@@ -24034,6 +24046,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return {
 				url: src.replace(/\?.*$/, ""),
 				head_wrong_contenttype: true
+			};
+		}
+		if (domain_nosub === "immediate.co.uk" && /^(?:images|media)\./.test(domain)) {
+			return {
+				url: src.replace(/\?.*$/, ""),
+				head_wrong_contenttype: true,
+				head_wrong_contentlength: true
 			};
 		}
 		if ((domain_nowww === "bristolworld.com" ||
@@ -24497,6 +24516,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nowww === "move.org" && /\/app\/+uploads\//.test(src)) ||
 			(domain_nowww === "octane-magazine.com" && /\/app\/+uploads\//.test(src)) ||
 			domain === "pic.mingtuiw.com" ||
+			(domain_nowww === "opcinailidza.ba" && string_indexof(src, "/skladiste/") >= 0) ||
 			domain === "cdn.entameclip.com") {
 			src = src.replace(/-[0-9]+x[0-9]+\.([^/]*(?:[?#].*)?)$/, ".$1");
 		}
@@ -39549,6 +39569,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nosub === "shameless.com" ||
 			domain_nowww === "familyporn.tv" ||
 			domain_nowww === "yesporn.vip" ||
+			domain_nowww === "omegleporn.to" ||
 			domain_nosub === "mylust.com" ||
 			domain_nosub === "yourlust.com" ||
 			domain_nowww === "pornrewind.com") {
@@ -40008,6 +40029,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					var urls = [];
 					var function_header = "function" + "/";
 					for (var key in flashvars) {
+						if (typeof flashvars[key] !== "string")
+							continue;
 						if (flashvars[key].substring(0, 9) === function_header) {
 							var url = flashvars[key].substring(function_header.length);
 							urls.push({ key: key, url: url });
@@ -40116,7 +40139,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					resptext = resptext.replace(/low_quality_for_uc == true\)\s*{\s*var flashvars[\s\S]+?}\s*else\s*{/, ""); // zbporn.com
 					if (!/(?:var|const|let)\s+flashvars\s*=/.test(resptext)) {
 						resptext = resptext
-							.replace(/var\s+t[0-9a-f]{10}(\s*=\s*{\s*video_id:)/, "var flashvars$1")
+							.replace(/var\s+t[0-9a-f]{10}(\s*=\s*{\s*"?video_id"?:)/, "var flashvars$1")
 							.replace(/var\s+data_[0-9]+(\s*=\s*{\s*video_id:)/, "var flashvars$1");
 					}
 					var match = resptext.match(/(?:var|const|let)\s+flashvars\s*=\s*({[\s\S]+?})\s*;/);
@@ -44060,7 +44083,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					};
 				},
 				process: function(done, resp, cache_key) {
-					var match = resp.responseText.match(/<a href="(https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+[^"]+)" title="([^"]+)"[^>]*><img class="[^"]+" src="https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+/);
+					var match = resp.responseText.match(/<a\s+(?:class="[^"]+"\s+)href="(https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+[^"]+)" title="([^"]+)"[^>]*><img\s+(?:class="[^"]+"\s+)?src="https?:\/\/(?:[^/]+\.)?imx\.to\/+u\/+i\/+/);
 					if (!match) {
 						console_error(cache_key, "Unable to find match for", resp);
 						return done(null, false);
@@ -49170,7 +49193,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain === "assets.fireside.fm") return src.replace(/(\/images\/+[0-9a-f]\/+[-0-9a-f]{20,}\/+(?:[^/]*\/+[0-9a-f]\/+[-0-9a-f]{20,}\/+)?[^/]*)_(?:thumb|small|medium)(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "disk.mediaindonesia.com") return src.replace(/\/thumbs\/+[-0-9]+x[-0-9]+\/+/, "/files/");
-		if (domain === "images.lindependant.fr") return src.replace(/(\/api\/+v[0-9]+\/+images\/+view\/+[0-9a-f]{15,}\/+)[^/]*\/+/, "$1");
+		if (domain === "images.ladepeche.fr" ||
+			domain === "images.lindependant.fr") {
+			return src.replace(/(\/api\/+v1\/+images\/+view\/+[0-9a-f]+\/+)(?:small|thumb|large|full|standard|medium)\/+/, "$1original/");
+		}
 		if (domain_nowww === "kurir.rs") return src.replace(/(\/data\/+images\/+[0-9]{4}\/+(?:[0-9]{2}\/+){2}[0-9]+\/+[^/]*)_[a-z]{2}(?:-[a-z]+)?(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "reunion.orange.fr") return src.replace(/\/images\/+[0-9]+x[0-9]+\/+actu\/+/, "/IMG/");
 		if (domain === "cdn.sahafahn.net" ||
@@ -50255,7 +50281,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nosub === "erome.com" && /^s[0-9]*\./.test(domain)) {
 			return src.replace(/\/thumbs\/+([^/]*\.[^/.]*)(?:[?#].*)?$/, "/$1");
 		}
-		if (domain_nosub === "erome.com" && /^v[0-9]*\./.test(domain)) {
+		if (domain_nosub === "erome.com" && /^v[0-9]*(?:-[^/.]+)?\./.test(domain)) {
 			var video = void 0;
 			if (/\.mp4(?:[?#])$/.test(src))
 				video = true;
@@ -64254,7 +64280,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nowww === "seprun.com") return src.replace(/\/media\/+[0-9]*x[0-9]+\/+/, "/uploads/");
 		if (domain === "df0a04043ae3b0be60ce-0769ebb99367e103e6cc409064fb3339.ssl.cf2.rackcdn.com") return src.replace(/(:\/\/[^/]+\/+[-0-9a-f]{10,})(?:__S)?\./, "$1__L.");
-		if (domain === "fdn.gsmarena.com") return src.replace(/\/-[0-9]+(?:x[0-9]+m?|w[0-9]+)?(\/+[^/]+)(?:[?#].*)?$/, "$1");
+		if (domain === "fdn.gsmarena.com") return src.replace(/\/-[0-9]*(?:x[0-9]+m?|w[0-9]+)?(\/+[^/]+)(?:[?#].*)?$/, "$1");
 		if (domain === "cvxf2z6hud.user-space.cdn.idcfcloud.net") {
 			return {
 				url: src.replace(/\?.*/, ""),
@@ -66466,6 +66492,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nowww === "bunkr.si" ||
 			domain_nowww === "bunkr.cr" ||
 			domain_nowww === "bunkr.red" ||
+			domain_nowww === "bunkr.fi" ||
 			domain_nowww === "bunkr.pk") {
 			var query_bunkr_videostream_1 = function(id, cb) {
 				api_query("bunkr_videostream:" + id, {
@@ -66584,6 +66611,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if ((host_domain_nowww === "bunkr.cr" ||
 			host_domain_nowww === "bunkr.si" ||
 			host_domain_nowww === "bunkr.red" ||
+			host_domain_nowww === "bunkr.fi" ||
 			host_domain_nowww === "bunkr.pk") && options.element) {
 			var linkregex = /:\/\/[^/]+\/+f\/+[0-9a-zA-Z]+(?:[?#].*)?$/;
 			newsrc = common_functions["get_pagelink_el_matching"](options.element, linkregex);
@@ -71276,6 +71304,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							return cb(null);
 						return cb({
 							url: url,
+							extra: {
+								page: "https://" + domain + "/embed/" + match[1]
+							},
 							video: true,
 							headers: {
 								Referer: "https://" + domain + "/embed/" + match[1]
@@ -75429,10 +75460,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nowww === "streetart.media") return src.replace(/(\/[0-9a-f]\/[-0-9a-f]{10,}\/+)[0-9]+\./, "$1orig.");
 		if (domain === "image.volkskrant.nl") return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+width\/+)[0-9]+\/+/, "$10/");
-		if (domain_nowww === "filester.gg") {
+		if (domain_nowww === "filester.gg" ||
+			domain_nowww === "filester.si" ||
+			domain_nowww === "filester.me") {
 			var query_filester_file_1 = function(id, cb) {
 				api_query("filester:" + id, {
-					url: "https://filester.gg/v2/api/public/view",
+					url: "https://" + domain_nowww + "/v2/api/public/view",
 					method: "POST",
 					data: JSON_stringify({ file_slug: id }),
 					headers: {
@@ -75474,6 +75507,23 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			});
 			if (newsrc)
 				return newsrc;
+		}
+		if ((host_domain_nowww === "filester.gg" ||
+			host_domain_nowww === "filester.si" ||
+			host_domain_nowww === "filester.me") && options.element) {
+			var current_4 = options.element;
+			do {
+				if (current_4.tagName === "DIV" && current_4.classList.contains("file-item") && current_4.hasAttribute("onclick")) {
+					var onclick_2 = current_4.getAttribute("onclick");
+					var onclick_match = onclick_2.match(/'(\/d\/+[0-9A-Za-z]+)'/);
+					if (onclick_match) {
+						return {
+							url: urljoin(options.host_url, onclick_match[1], true),
+							is_pagelink: true
+						};
+					}
+				}
+			} while (current_4 = current_4.parentElement);
 		}
 		if (domain_nowww === "starwalk.space") return src.replace(/(\/gallery\/+images\/+[^/]+\/+(?:it\/+)?)[0-9]+x[0-9]+(?:\.[a-z]+)(?:[?#].*)?$/, "$1original");
 		if (domain_nowww === "puregirl.tv") {
@@ -75600,6 +75650,138 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				};
 			}
 		}
+		if (domain === "img.creativepool.com") {
+			return src
+				.replace(/(\/files\/+candidate\/+portfolio\/+)(?:_[wh][0-9]+|2col)\/+/, "$1full/")
+				.replace(/(\/files\/+profileimage\/+(?:[0-9a-f]{2}\/+){2}[0-9a-f]{10,})_(?:thumb|medium)\./, "$1_full.");
+		}
+		if (domain_nowww === "thotsauce.ai" ||
+			domain_nowww === "thotsauce.app") {
+			var get_random_uuid_1 = function() {
+				var random_hex = get_random_text(32, "hex");
+				return random_hex.substring(0, 8) + "-" + random_hex.substring(8, 12) + "-" + random_hex.substring(12, 16) + "-" + random_hex.substring(16, 20) + "-" + random_hex.substring(20, 32);
+			};
+			var query_thotsauce_manifest_1 = function(videoid, cb) {
+				api_query("thotsauce_manifest:", {
+					url: "https://assets.thotsauce.ai/v1/" + videoid + "/1.0/manifest.json",
+					headers: {
+						Accept: "*/*",
+						Origin: "https://" + domain_nowww,
+						Referer: "https://" + domain_nowww + "/",
+						"Sec-Fetch-Dest": "empty",
+						"Sec-Fetch-Mode": "cors",
+						"Sec-Fetch-Site": "same-site"
+					},
+					imu_mode: "xhr",
+					json: true
+				}, cb, function(done, resp, cache_key) {
+					if (!resp || !resp.video_id) {
+						console_error(cache_key, "Invalid response", resp);
+						return done(null, false);
+					}
+					return done(resp, 6 * 60 * 60);
+				});
+			};
+			var query_thotsauce_1 = function(videoid, cb) {
+				query_thotsauce_manifest_1(videoid, function(manifest) {
+					if (!manifest)
+						return cb(null);
+					var video_info = {
+						"videoId": videoid,
+						"mode": "r2"
+					};
+					if (manifest.playback && manifest.playback.provider) {
+						var provider = manifest.playback.provider;
+						if (provider === "site1") {
+							video_info = {
+								"videoId": videoid,
+								"assetsVersion": "1.0",
+								"mode": provider,
+								"requestId": get_random_uuid_1(),
+								"preference": "h264",
+								"capabilitiesKnown": false,
+								"supportedConfigurations": [],
+								"throughputBps": 0,
+								"bufferSeconds": 0,
+								"position": 0,
+								"excludeNodes": []
+							};
+						} else {
+							video_info.mode = provider;
+						}
+					}
+					api_query("thotsauce:" + videoid, {
+						url: "https://thotsauce.ai/api/stream-token",
+						method: "POST",
+						data: JSON_stringify(video_info),
+						headers: {
+							"Accept": "*/*",
+							"Content-Type": "application/json",
+							"Origin": "https://" + domain_nowww,
+							"Referer": "https://" + domain_nowww + "/v/" + videoid,
+							"Sec-Fetch-Dest": "empty",
+							"Sec-Fetch-Mode": "cors",
+							"Sec-Fetch-Site": "same-origin",
+						},
+						imu_mode: "xhr",
+						json: true
+					}, cb, function(done, resp, cache_key) {
+						if (!resp) {
+							console_error(cache_key, "Invalid response", resp);
+							return done(null, false);
+						}
+						if (!resp.url && resp.token && resp.proxyDomain) {
+							var end = "/1.0/playlist.m3u8";
+							if (manifest.playback && manifest.playback.src) {
+								var end_match = manifest.playback.src.match(/(\/[0-9.]+\/+[^/]+\.m3u8)$/);
+								if (end_match)
+									end = end_match[1];
+							}
+							resp.url = "https://" + resp.proxyDomain + "/" + resp.token + "/" + videoid + end;
+						}
+						return done(resp, 60 * 60);
+					});
+				});
+			};
+			newsrc = website_query({
+				website_regex: [
+					/^[a-z]+:\/\/[^/]+\/+v\/+([^/.?#]+)(?:[?#].*)?$/,
+					/^[a-z]+:\/\/[^/]+\/+s\/+.*?[?&]selected=([^/.&?#]+)(?:[?&#].*)?$/
+				],
+				run: function(cb, match) {
+					query_thotsauce_1(match[1], function(data) {
+						if (!data)
+							return cb(null);
+						return cb({
+							url: data.url,
+							video: "hls",
+							extra: {
+								page: "https://" + domain_nowww + "/v/" + match[1]
+							},
+							headers: {
+								Origin: "https://" + domain_nowww,
+								Referer: "https://" + domain_nowww + "/",
+								"Sec-Fetch-Dest": "empty",
+								"Sec-Fetch-Mode": "cors",
+								"Sec-Fetch-Site": "same-site"
+							}
+						});
+					});
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (domain === "assets.thotsauce.ai") {
+			match = src.match(/:\/\/[^/]+\/+v[0-9]+\/+([^/]+)\/+/);
+			if (match) {
+				return {
+					url: "https://" + domain_nosub + "/v/" + match[1],
+					is_pagelink: true
+				};
+			}
+		}
+		if (domain === "faso.artfulcdn.com") return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+[0-9]+)w[0-9]+(\.[a-zA-Z0-9]+)(?:[?#].*)?$/, "$1$2");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
@@ -88979,6 +89161,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				currenttab_is_image() && !imagetab_ok_override;
 		}
 		var exclude_find_els = new_set();
+		var disable_pointer_events_style = null;
 		function find_els_at_point(xy, options, els, prev, zoom_cache) {
 			// test for pointer-events: none: https://www.shacknews.com/article/114834/should-you-choose-vulkan-or-directx-12-in-red-dead-redemption-2
 			if (false && _nir_debug_)
@@ -89005,7 +89188,17 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			var ret = [];
 			var afterret = [];
 			if (!els) {
+				if (settings.popup_reset_pointerevents) {
+					if (!disable_pointer_events_style) {
+						disable_pointer_events_style = document_createElement("style");
+						disable_pointer_events_style.innerText = "* {pointer-events: initial !important;}";
+					}
+					document.documentElement.appendChild(disable_pointer_events_style);
+				}
 				var orig_els = document.elementsFromPoint(xy[0], xy[1]);
+				if (settings.popup_reset_pointerevents) {
+					disable_pointer_events_style.parentElement.removeChild(disable_pointer_events_style);
+				}
 				els = [];
 				for (var _i = 0, orig_els_1 = orig_els; _i < orig_els_1.length; _i++) {
 					var el = orig_els_1[_i];
@@ -90260,10 +90453,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 				var our_id = current_img_i;
 				current_img_i++;
+				//console.log("STARTING", our_id, our_source, deepcopy(domains_processing), currently_processing);
 				if (our_source) {
 					options.replace_image_func(options, our_source, function() {
+						//console.log("FINISHED", our_id, deepcopy(domains_processing), currently_processing);
 						finish_img(our_id);
 					}, function() {
+						//console.log("DOMAIN", our_id, deepcopy(domains_processing), currently_processing);
 						if (our_domain)
 							domains_processing[our_domain]--;
 					}, function(progobj) {
