@@ -70219,6 +70219,7 @@ var $$IMU_EXPORT$$;
 			domain_nosub === "shameless.com" ||
 			domain_nowww === "familyporn.tv" ||
 			domain_nowww === "yesporn.vip" ||
+			domain_nowww === "omegleporn.to" ||
 			// different system
 			// https://static2.tubepornclassic.com/contents/videos_screenshots/1051000/1051741/240x180/1.jpg
 			//domain_nosub === "tubepornclassic.com" ||
@@ -70770,6 +70771,9 @@ var $$IMU_EXPORT$$;
 					var function_header = "function" + "/";
 
 					for (var key in flashvars) {
+						if (typeof flashvars[key] !== "string")
+							continue;
+
 						if (flashvars[key].substring(0, 9) === function_header) {
 							var url = flashvars[key].substring(function_header.length);
 							urls.push({key: key, url: url});
@@ -70909,7 +70913,7 @@ var $$IMU_EXPORT$$;
 						// stream-leak.com
 						// femdomvc.com
 						resptext = resptext
-							.replace(/var\s+t[0-9a-f]{10}(\s*=\s*{\s*video_id:)/, "var flashvars$1")
+							.replace(/var\s+t[0-9a-f]{10}(\s*=\s*{\s*"?video_id"?:)/, "var flashvars$1")
 							// 18porn.sex
 							.replace(/var\s+data_[0-9]+(\s*=\s*{\s*video_id:)/, "var flashvars$1");
 					}
@@ -92615,10 +92619,24 @@ var $$IMU_EXPORT$$;
 			return src.replace(/\/thumbs\/+[-0-9]+x[-0-9]+\/+/, "/files/");
 		}
 
-		if (domain === "images.lindependant.fr") {
+		if (domain === "images.ladepeche.fr" ||
 			// https://images.lindependant.fr/api/v1/images/view/5d10ecfd8fe56f4cd526d17a/standard/image.jpg?v=1
-			//   https://images.lindependant.fr/api/v1/images/view/5d10ecfd8fe56f4cd526d17a/image.jpg?v=1 -- replacing standard with orig/org works too
-			return src.replace(/(\/api\/+v[0-9]+\/+images\/+view\/+[0-9a-f]{15,}\/+)[^/]*\/+/, "$1");
+			//   https://images.lindependant.fr/api/v1/images/view/5d10ecfd8fe56f4cd526d17a/image.jpg?v=1 -- no longer works
+			//   https://images.lindependant.fr/api/v1/images/view/5d10ecfd8fe56f4cd526d17a/original/image.jpg?v=1 -- 3187x2160
+			domain === "images.lindependant.fr") {
+			// thanks to anonymous for reporting:
+			// https://images.ladepeche.fr/api/v1/images/view/6b09b8ea233941f2450b2e1a/large/image.jpg?v=6 -- 885x500
+			//   https://images.ladepeche.fr/api/v1/images/view/6b09b8ea233941f2450b2e1a/original/image.jpg?v=6 -- 3217x2145
+			//   https://images.ladepeche.fr/api/v1/images/view/6b09b8ea233941f2450b2e1a/image.jpg?v=6 -- 400
+			// https://images.ladepeche.fr/api/v1/images/view/6b09b8ea233941f2450b2e1a/full/image.jpg?v=6 -- 780x520
+			//   https://images.ladepeche.fr/api/v1/images/view/6b09b8ea233941f2450b2e1a/original/image.jpg?v=6 -- 3217x2145
+			// https://images.ladepeche.fr/api/v1/images/view/61b032593e45467c2b6d7567/original/image.jpg?v=1 -- 1280x800, upscaled
+			// https://images.ladepeche.fr/api/v1/images/view/6b0b0430b519f17b920c332a/standard/image.jpg?v=1
+			//   https://images.ladepeche.fr/api/v1/images/view/6b0b0430b519f17b920c332a/original/image.jpg?v=1
+			// https://images.ladepeche.fr/api/v1/images/view/6b0b0430b519f17b920c332a/medium/image.jpg?v=1
+			//   https://images.ladepeche.fr/api/v1/images/view/6b0b0430b519f17b920c332a/original/image.jpg?v=1
+			return src.replace(/(\/api\/+v1\/+images\/+view\/+[0-9a-f]+\/+)(?:small|thumb|large|full|standard|medium)\/+/, "$1original/");
+			//return src.replace(/(\/api\/+v[0-9]+\/+images\/+view\/+[0-9a-f]{15,}\/+)[^/]*\/+/, "$1");
 		}
 
 		if (domain_nowww === "kurir.rs") {
@@ -118058,7 +118076,9 @@ var $$IMU_EXPORT$$;
 			// thanks to anonymous for reporting:
 			// https://fdn.gsmarena.com/imgroot/news/23/07/one-ui-6-beta-launch-date/inline/-1200/gsmarena_001.jpg
 			//   https://fdn.gsmarena.com/imgroot/news/23/07/one-ui-6-beta-launch-date/inline/gsmarena_001.jpg
-			return src.replace(/\/-[0-9]+(?:x[0-9]+m?|w[0-9]+)?(\/+[^/]+)(?:[?#].*)?$/, "$1");
+			// https://fdn.gsmarena.com/imgroot/reviews/16/apple-iphone-7/camera/-x120/gsmarena_001.jpg
+			//   https://fdn.gsmarena.com/imgroot/reviews/16/apple-iphone-7/camera/gsmarena_001.jpg
+			return src.replace(/\/-[0-9]*(?:x[0-9]+m?|w[0-9]+)?(\/+[^/]+)(?:[?#].*)?$/, "$1");
 		}
 
 		if (domain === "cvxf2z6hud.user-space.cdn.idcfcloud.net") {
@@ -122749,6 +122769,7 @@ var $$IMU_EXPORT$$;
 		if (domain_nowww === "bunkr.si" ||
 			domain_nowww === "bunkr.cr" ||
 			domain_nowww === "bunkr.red" ||
+			domain_nowww === "bunkr.fi" ||
 			domain_nowww === "bunkr.pk") {
 			// thanks to anonymous for reporting:
 			let query_bunkr_videostream = function(id, cb) {
@@ -122888,6 +122909,7 @@ var $$IMU_EXPORT$$;
 		if ((host_domain_nowww === "bunkr.cr" ||
 			 host_domain_nowww === "bunkr.si" ||
 			 host_domain_nowww === "bunkr.red" ||
+			 host_domain_nowww === "bunkr.fi" ||
 			 host_domain_nowww === "bunkr.pk") && options.element) {
 			let linkregex = /:\/\/[^/]+\/+f\/+[0-9a-zA-Z]+(?:[?#].*)?$/
 			newsrc = common_functions["get_pagelink_el_matching"](options.element, linkregex);
@@ -131551,6 +131573,9 @@ var $$IMU_EXPORT$$;
 
 						return cb({
 							url: url,
+							extra: {
+								page: "https://" + domain + "/embed/" + match[1]
+							},
 							video: true,
 							headers: {
 								Referer: "https://" + domain + "/embed/" + match[1]
@@ -137889,11 +137914,13 @@ var $$IMU_EXPORT$$;
 			return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+width\/+)[0-9]+\/+/, "$10/");
 		}
 
-		if (domain_nowww === "filester.gg") {
+		if (domain_nowww === "filester.gg" ||
+			domain_nowww === "filester.si" ||
+			domain_nowww === "filester.me") {
 			// thanks to anonymous for reporting:
 			let query_filester_file = function(id, cb) {
 				api_query("filester:" + id, {
-					url: "https://filester.gg/v2/api/public/view",
+					url: "https://" + domain_nowww + "/v2/api/public/view",
 					method: "POST",
 					data: JSON_stringify({file_slug: id}),
 					headers: {
@@ -137938,6 +137965,25 @@ var $$IMU_EXPORT$$;
 				}
 			});
 			if (newsrc) return newsrc;
+		}
+
+		if ((host_domain_nowww === "filester.gg" ||
+			 host_domain_nowww === "filester.si" ||
+			 host_domain_nowww === "filester.me") && options.element) {
+			let current = options.element;
+
+			do {
+				if (current.tagName === "DIV" && current.classList.contains("file-item") && current.hasAttribute("onclick")) {
+					let onclick = current.getAttribute("onclick");
+					let onclick_match = onclick.match(/'(\/d\/+[0-9A-Za-z]+)'/);
+					if (onclick_match) {
+						return {
+							url: urljoin(options.host_url, onclick_match[1], true),
+							is_pagelink: true
+						};
+					}
+				}
+			} while (current = current.parentElement);
 		}
 
 		if (domain_nowww === "starwalk.space") {
@@ -138137,7 +138183,153 @@ var $$IMU_EXPORT$$;
 				.replace(/(\/files\/+profileimage\/+(?:[0-9a-f]{2}\/+){2}[0-9a-f]{10,})_(?:thumb|medium)\./, "$1_full.");
 		}
 
+		if (domain_nowww === "thotsauce.ai" ||
+			domain_nowww === "thotsauce.app") {
+			// thanks to anonymous for reporting:
+			let get_random_uuid = function() {
+				let random_hex = get_random_text(32, "hex");
+				return random_hex.substring(0, 8) + "-" + random_hex.substring(8, 12) + "-" + random_hex.substring(12, 16) + "-" + random_hex.substring(16, 20) + "-" + random_hex.substring(20, 32);
+			};
 
+			let query_thotsauce_manifest = function(videoid, cb) {
+				api_query("thotsauce_manifest:", {
+					url: "https://assets.thotsauce.ai/v1/" + videoid + "/1.0/manifest.json",
+					headers: {
+						Accept: "*/*",
+						Origin: "https://" + domain_nowww,
+						Referer: "https://" + domain_nowww + "/",
+						"Sec-Fetch-Dest": "empty",
+						"Sec-Fetch-Mode": "cors",
+						"Sec-Fetch-Site": "same-site"
+					},
+					imu_mode: "xhr",
+					json: true
+				}, cb, function(done, resp, cache_key) {
+					if (!resp || !resp.video_id) {
+						console_error(cache_key, "Invalid response", resp);
+						return done(null, false);
+					}
+
+					return done(resp, 6*60*60);
+				});
+			}
+
+			let query_thotsauce = function(videoid, cb) {
+				query_thotsauce_manifest(videoid, function(manifest) {
+					if (!manifest)
+						return cb(null);
+
+					let video_info = {
+						"videoId": videoid,
+						"mode": "r2"
+					};
+
+					if (manifest.playback && manifest.playback.provider) {
+						let provider = manifest.playback.provider;
+						if (provider === "site1") {
+							video_info = {
+								"videoId": videoid,
+								"assetsVersion": "1.0",
+								"mode": provider,
+								"requestId": get_random_uuid(),
+								"preference": "h264",
+								"capabilitiesKnown": false,
+								"supportedConfigurations": [],
+								"throughputBps": 0,
+								"bufferSeconds": 0,
+								"position": 0,
+								"excludeNodes": []
+							};
+						} else {
+							video_info.mode = provider;
+						}
+					}
+
+					api_query("thotsauce:" + videoid, {
+						url: "https://thotsauce.ai/api/stream-token",
+						method: "POST",
+						data: JSON_stringify(video_info),
+						headers: {
+							"Accept": "*/*",
+							"Content-Type": "application/json",
+							"Origin": "https://" + domain_nowww,
+							"Referer": "https://" + domain_nowww + "/v/" + videoid,
+							"Sec-Fetch-Dest": "empty",
+							"Sec-Fetch-Mode": "cors",
+							"Sec-Fetch-Site": "same-origin",
+							// "Traceparent": "00-[hex]-[hex]-00"
+						},
+						imu_mode: "xhr",
+						json: true
+					}, cb, function(done, resp, cache_key) {
+						if (!resp) {
+							console_error(cache_key, "Invalid response", resp);
+							return done(null, false);
+						}
+
+						if (!resp.url && resp.token && resp.proxyDomain) {
+							let end = "/1.0/playlist.m3u8";
+							if (manifest.playback && manifest.playback.src) {
+								let end_match = manifest.playback.src.match(/(\/[0-9.]+\/+[^/]+\.m3u8)$/);
+								if (end_match)
+									end = end_match[1];
+							}
+
+							resp.url = "https://" + resp.proxyDomain + "/" + resp.token + "/" + videoid + end;
+						}
+
+						return done(resp, 60*60);
+					});
+				});
+			};
+
+			newsrc = website_query({
+				website_regex: [
+					/^[a-z]+:\/\/[^/]+\/+v\/+([^/.?#]+)(?:[?#].*)?$/,
+					/^[a-z]+:\/\/[^/]+\/+s\/+.*?[?&]selected=([^/.&?#]+)(?:[?&#].*)?$/
+				],
+				run: function(cb, match) {
+					query_thotsauce(match[1], function(data) {
+						if (!data)
+							return cb(null);
+
+						return cb({
+							url: data.url,
+							video: "hls",
+							extra: {
+								page: "https://" + domain_nowww + "/v/" + match[1]
+							},
+							headers: {
+								Origin: "https://" + domain_nowww,
+								Referer: "https://" + domain_nowww + "/",
+								"Sec-Fetch-Dest": "empty",
+								"Sec-Fetch-Mode": "cors",
+								"Sec-Fetch-Site": "same-site"
+							}
+						});
+					});
+				}
+			});
+			if (newsrc) return newsrc;
+		}
+
+		if (domain === "assets.thotsauce.ai") {
+			// thanks to anonymous for reporting:
+			match = src.match(/:\/\/[^/]+\/+v[0-9]+\/+([^/]+)\/+/);
+			if (match) {
+				return {
+					url: "https://" + domain_nosub + "/v/" + match[1],
+					is_pagelink: true
+				};
+			}
+		}
+
+		if (domain === "faso.artfulcdn.com") {
+			// thanks to anonymous for reporting:
+			// https://faso.artfulcdn.com/3561/4899418w360.jpg?sold=Available&vts=100&hdots=False&v=202403051600&cv=202403051600error
+			//   https://faso.artfulcdn.com/3561/4899418.jpg -- 823x1024
+			return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+[0-9]+)w[0-9]+(\.[a-zA-Z0-9]+)(?:[?#].*)?$/, "$1$2");
+		}
 
 
 
