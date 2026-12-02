@@ -110169,6 +110169,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return src.replace(/\/scripts\/+image\.php\/+[0-9]+x[0-9]+\/+([0-9a-f]+)\./, "/files/images/$1.");
 		}
 		if (domain === "imgproxy.ra.co" ||
+			// thanks to anonymous for reporting:
+			// https://hawkeyesports.com/imgproxy/oC72-QWlddgWy0INWJ35ztlHkyWOPcxDz6UmK6h8d9A/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2hhd2tleWVzcG9ydHMtcHJvZC8yMDI0LzAzL2MzYTAxMmVlLTIwMjMxMDRfY2xhcmtfY2FpdGxpbl8wMDA2LmpwZw.jpg
+			//   https://storage.googleapis.com/hawkeyesports-prod/2024/03/c3a012ee-2023104_clark_caitlin_0006.jpg -- 403
+			//(domain_nowww === "hawkeyesports.com" && string_indexof(src, "/imgproxy/") >= 0) ||
 			// https://imgproxy-ohio.amomama.xyz/brwJ1xz5mYQfzLSZf7daImiRnlDL0nWHyI2VU0XFaaA/fill/992/0/no/1/aHR0cHM6Ly9jZG4uYW1vbWFtYS5jb20vMjFhYzIzODViYWY0MWYzZDM1NTRkODU3MzY1YjYyYjMuanBnP3dpZHRoPTEyMDAmaGVpZ2h0PTUwMA.webp
 			//   https://cdn.amomama.com/21ac2385baf41f3d3554d857365b62b3.jpg
 			// thanks to anonymous for reporting:
@@ -124567,6 +124571,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			// https://assets.metalmagazine.eu/derived/6426db97-82fd-45fc-a26f-928645254642.webp/metal-kristina-bogic-02-1920w.webp
 			//   https://assets.metalmagazine.eu/6426db97-82fd-45fc-a26f-928645254642.webp -- 2000x1333
 			return src.replace(/(:\/\/[^/]+\/+)derived\/+([^/]+\.[a-z]+)\/+[^/]+-[0-9]+[wh]\.[a-z]+(?:[?#].*)?$/, "$1$2");
+		}
+		if (domain === "static.time.com") {
+			// thanks to anonymous for reporting:
+			// https://static.time.com/v3/assets/bltea6093859af6183b/bltf5cb47a7f439d3ae/6998c814a97fc048b9a7480c/TIME100-Creators-2025-Imane-Anys-052.jpg?branch=production&width=640&quality=75&auto=webp&crop=4:5
+			//   https://static.time.com/v3/assets/bltea6093859af6183b/bltf5cb47a7f439d3ae/6998c814a97fc048b9a7480c/TIME100-Creators-2025-Imane-Anys-052.jpg?branch=production -- 1080x1350
+			return keep_queries(src, ["branch"]);
+		}
+		if (domain === "media.animexx.de") {
+			// thanks to a-random-lemurian on github: https://github.com/qsniyg/maxurl/issues/1616
+			// https://media.animexx.de/images/fotos/29/3329/55191/2421782.gross.jpg-0-640-640-90.webp
+			//   https://media.animexx.de/himitsu/fotos/29/3329/55191/2421782.gross.jpg -- 768x1024
+			// https://media.animexx.de/images/fotos/43/174943/394490/16234814.gross.jpg-0-640-640-90.webp
+			//   https://media.animexx.de/himitsu/fotos/43/174943/394490/16234814.gross.jpg -- 1890x2835
+			return src.replace(/\/images\/+(fotos\/+[0-9/]+\/+[0-9]+\.gross\.[a-z]+)-[-0-9]+\.[a-z]+(?:[?#].*)?$/, "/himitsu/$1");
 		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
