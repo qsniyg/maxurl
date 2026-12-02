@@ -66541,7 +66541,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				});
 			};
 			newsrc = website_query({
-				website_regex: /^[a-z]+:\/\/[^/]+\/+[ef]\/+([0-9a-zA-Z]+)(?:[?#].*)?$/,
+				website_regex: /^[a-z]+:\/\/[^/]+\/+[ef]\/+([^/?#]+)(?:[?#].*)?$/,
 				query_for_id: "https://" + domain + "/f/${id}",
 				process: function(done, resp, cache_key) {
 					var baseobj = {
@@ -75782,6 +75782,41 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 		}
 		if (domain === "faso.artfulcdn.com") return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+[0-9]+)w[0-9]+(\.[a-zA-Z0-9]+)(?:[?#].*)?$/, "$1$2");
+		if (domain === "sc-de.jigsawplanet.com") return src.replace(/(\/i\/+[0-9a-f]{10,}\/+)(?:32|96|160|320)\/+/, "$11280/");
+		if (domain_nowww === "jigsawplanet.com") {
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+\?(?:.*&)?pid=([0-9a-f]+)/,
+				query_for_id: "https://" + domain + "/?rc=play&pid=${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key) {
+					var match = resp.responseText.match(/tibo\.jp\.game\.putPuzzle\("[^"]+",\s*{.*?"puzzleImage":\s*("[^"]+")/);
+					if (!match) {
+						console_error(cache_key, "Unable to find puzzleImage match for", resp);
+						return done(null, false);
+					}
+					var puzzleimage = JSON_parse(match[1]);
+					return done({
+						url: puzzleimage,
+						extra: {
+							page: resp.finalUrl
+						}
+					}, 6 * 60 * 60);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (host_domain_nowww === "jigsawplanet.com" && options.element) {
+			newsrc = common_functions["get_host_el_matching"](options.element, options.host_url, function(x) {
+				return x.tagName === "DIV" && x.classList.contains("game");
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (domain_nowww === "kotiliesi.fi" && /:\/\/[^/]+\/+awpo\/+img\/+/.test(src)) {
+			return keep_queries(src, ["s"]);
+		}
+		if (domain === "assets.metalmagazine.eu") return src.replace(/(:\/\/[^/]+\/+)derived\/+([^/]+\.[a-z]+)\/+[^/]+-[0-9]+[wh]\.[a-z]+(?:[?#].*)?$/, "$1$2");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
@@ -89191,6 +89226,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				if (settings.popup_reset_pointerevents) {
 					if (!disable_pointer_events_style) {
 						disable_pointer_events_style = document_createElement("style");
+						// TODO: if a website has a more specific selector, parse document.styleSheets
 						disable_pointer_events_style.innerText = "* {pointer-events: initial !important;}";
 					}
 					document.documentElement.appendChild(disable_pointer_events_style);
