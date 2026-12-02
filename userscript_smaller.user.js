@@ -75817,6 +75817,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return keep_queries(src, ["s"]);
 		}
 		if (domain === "assets.metalmagazine.eu") return src.replace(/(:\/\/[^/]+\/+)derived\/+([^/]+\.[a-z]+)\/+[^/]+-[0-9]+[wh]\.[a-z]+(?:[?#].*)?$/, "$1$2");
+		if (domain === "static.time.com") {
+			return keep_queries(src, ["branch"]);
+		}
+		if (domain === "media.animexx.de") return src.replace(/\/images\/+(fotos\/+[0-9/]+\/+[0-9]+\.gross\.[a-z]+)-[-0-9]+\.[a-z]+(?:[?#].*)?$/, "/himitsu/$1");
+		if (domain_nosub === "penguin.com.au" && /^cdn[0-9]*\./.test(domain)) {
+			return src.replace(/(:\/\/[^/]+\/+covers\/+)[0-9]+\/+/, "$1original/");
+		}
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
