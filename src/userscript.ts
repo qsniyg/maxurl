@@ -122826,7 +122826,7 @@ var $$IMU_EXPORT$$;
 			};
 
 			newsrc = website_query({
-				website_regex: /^[a-z]+:\/\/[^/]+\/+[ef]\/+([0-9a-zA-Z]+)(?:[?#].*)?$/,
+				website_regex: /^[a-z]+:\/\/[^/]+\/+[ef]\/+([^/?#]+)(?:[?#].*)?$/,
 				query_for_id: "https://" + domain + "/f/${id}",
 				process: function(done, resp, cache_key) {
 					let baseobj = {
@@ -138329,6 +138329,54 @@ var $$IMU_EXPORT$$;
 			// https://faso.artfulcdn.com/3561/4899418w360.jpg?sold=Available&vts=100&hdots=False&v=202403051600&cv=202403051600error
 			//   https://faso.artfulcdn.com/3561/4899418.jpg -- 823x1024
 			return src.replace(/(:\/\/[^/]+\/+[0-9]+\/+[0-9]+)w[0-9]+(\.[a-zA-Z0-9]+)(?:[?#].*)?$/, "$1$2");
+		}
+
+		if (domain === "sc-de.jigsawplanet.com") {
+			// thanks to anonymous for reporting:
+			// https://sc-de.jigsawplanet.com/i/fd9ada003100d0070064431c20b4cdd610/320/jp.jpg
+			//   https://sc-de.jigsawplanet.com/i/fd9ada003100d0070064431c20b4cdd610/1280/jp.jpg -- 1280x768
+			// https://sc-de.jigsawplanet.com/i/9be0c401920ee803001e6095a7fa2b42f1/96/jp.jpg
+			//   https://sc-de.jigsawplanet.com/i/9be0c401920ee803001e6095a7fa2b42f1/1280/jp.jpg -- 1000x1000
+			return src.replace(/(\/i\/+[0-9a-f]{10,}\/+)(?:32|96|160|320)\/+/, "$11280/");
+		}
+
+		if (domain_nowww === "jigsawplanet.com") {
+			// thanks to anonymous for reporting:
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+\?(?:.*&)?pid=([0-9a-f]+)/,
+				query_for_id: "https://" + domain + "/?rc=play&pid=${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key) {
+					let match = resp.responseText.match(/tibo\.jp\.game\.putPuzzle\("[^"]+",\s*{.*?"puzzleImage":\s*("[^"]+")/);
+					if (!match) {
+						console_error(cache_key, "Unable to find puzzleImage match for", resp);
+						return done(null, false);
+					}
+
+					let puzzleimage = JSON_parse(match[1]);
+					return done({
+						url: puzzleimage,
+						extra: {
+							page: resp.finalUrl
+						}
+					}, 6*60*60);
+				}
+			});
+			if (newsrc) return newsrc;
+		}
+
+		if (host_domain_nowww === "jigsawplanet.com" && options.element) {
+			newsrc = common_functions["get_host_el_matching"](options.element, options.host_url, function(x) {
+				return x.tagName === "DIV" && x.classList.contains("game");
+			});
+			if (newsrc) return newsrc;
+		}
+
+		if (domain_nowww === "kotiliesi.fi" && /:\/\/[^/]+\/+awpo\/+img\/+/.test(src)) {
+			// thanks to fyhtma on github: https://github.com/qsniyg/maxurl/issues/1656
+			// https://kotiliesi.fi/awpo/img/2025/08/sokeritoukkapyydys.jpg?w=600&h=895&fit=crop-50-50-1&s=bc54788edaa8bff5c66b06b6445e1703
+			//   https://kotiliesi.fi/awpo/img/2025/08/sokeritoukkapyydys.jpg?s=bc54788edaa8bff5c66b06b6445e1703 -- 1400x2100
+			return keep_queries(src, ["s"]);
 		}
 
 
@@ -155427,6 +155475,7 @@ var $$IMU_EXPORT$$;
 				if (settings.popup_reset_pointerevents) {
 					if (!disable_pointer_events_style) {
 						disable_pointer_events_style = document_createElement("style");
+						// TODO: if a website has a more specific selector, parse document.styleSheets
 						disable_pointer_events_style.innerText = "* {pointer-events: initial !important;}";
 					}
 
