@@ -124586,6 +124586,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			//   https://media.animexx.de/himitsu/fotos/43/174943/394490/16234814.gross.jpg -- 1890x2835
 			return src.replace(/\/images\/+(fotos\/+[0-9/]+\/+[0-9]+\.gross\.[a-z]+)-[-0-9]+\.[a-z]+(?:[?#].*)?$/, "/himitsu/$1");
 		}
+		if (domain_nosub === "penguin.com.au" && /^cdn[0-9]*\./.test(domain)) {
+			// thanks to Froktime on github: https://github.com/qsniyg/maxurl/issues/1584
+			// https://cdn2.penguin.com.au/covers/400/9781646090709.jpg
+			//   https://cdn2.penguin.com.au/covers/original/9781646090709.jpg -- 1400x1995
+			return src.replace(/(:\/\/[^/]+\/+covers\/+)[0-9]+\/+/, "$1original/");
+		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			// http://www.lookalikes.info/umbraco/ImageGen.ashx?image=/media/97522/nick%20hewer%20-%20mark%20brown.jpeg&width=250&constrain=true
