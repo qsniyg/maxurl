@@ -138379,6 +138379,13 @@ var $$IMU_EXPORT$$;
 			return keep_queries(src, ["s"]);
 		}
 
+		if (domain === "assets.metalmagazine.eu") {
+			// thanks to sn3akyb3ar on github: https://github.com/qsniyg/maxurl/issues/1670
+			// https://assets.metalmagazine.eu/derived/6426db97-82fd-45fc-a26f-928645254642.webp/metal-kristina-bogic-02-1920w.webp
+			//   https://assets.metalmagazine.eu/6426db97-82fd-45fc-a26f-928645254642.webp -- 2000x1333
+			return src.replace(/(:\/\/[^/]+\/+)derived\/+([^/]+\.[a-z]+)\/+[^/]+-[0-9]+[wh]\.[a-z]+(?:[?#].*)?$/, "$1$2");
+		}
+
 
 
 

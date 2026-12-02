@@ -124562,6 +124562,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			//   https://kotiliesi.fi/awpo/img/2025/08/sokeritoukkapyydys.jpg?s=bc54788edaa8bff5c66b06b6445e1703 -- 1400x2100
 			return keep_queries(src, ["s"]);
 		}
+		if (domain === "assets.metalmagazine.eu") {
+			// thanks to sn3akyb3ar on github: https://github.com/qsniyg/maxurl/issues/1670
+			// https://assets.metalmagazine.eu/derived/6426db97-82fd-45fc-a26f-928645254642.webp/metal-kristina-bogic-02-1920w.webp
+			//   https://assets.metalmagazine.eu/6426db97-82fd-45fc-a26f-928645254642.webp -- 2000x1333
+			return src.replace(/(:\/\/[^/]+\/+)derived\/+([^/]+\.[a-z]+)\/+[^/]+-[0-9]+[wh]\.[a-z]+(?:[?#].*)?$/, "$1$2");
+		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			// http://www.lookalikes.info/umbraco/ImageGen.ashx?image=/media/97522/nick%20hewer%20-%20mark%20brown.jpeg&width=250&constrain=true
