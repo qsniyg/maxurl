@@ -138413,6 +138413,15 @@ var $$IMU_EXPORT$$;
 			return src.replace(/(:\/\/[^/]+\/+covers\/+)[0-9]+\/+/, "$1original/");
 		}
 
+		if (domain === "di42ln5csmt5f.cloudfront.net") {
+			// thanks to Regis on discord:
+			// https://di42ln5csmt5f.cloudfront.net/medium/image_gallery/1796197546vTw3.png -- 600x908
+			//   https://lens-prod-medias.s3.amazonaws.com/image_gallery/1796197546vTw3.png -- 2626x3972
+			// https://di42ln5csmt5f.cloudfront.net/extra-large/image_gallery/1796197546vTw3.png -- 1000x1513
+			//   https://lens-prod-medias.s3.amazonaws.com/image_gallery/1796197546vTw3.png -- 2626x3972
+			return src.replace(/:\/\/[^/]+\/+[-a-z]+\/+(image_gallery\/+[0-9]+[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://lens-prod-medias.s3.amazonaws.com/$1");
+		}
+
 
 
 

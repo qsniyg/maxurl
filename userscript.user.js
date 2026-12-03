@@ -124592,6 +124592,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			//   https://cdn2.penguin.com.au/covers/original/9781646090709.jpg -- 1400x1995
 			return src.replace(/(:\/\/[^/]+\/+covers\/+)[0-9]+\/+/, "$1original/");
 		}
+		if (domain === "di42ln5csmt5f.cloudfront.net") {
+			// thanks to Regis on discord:
+			// https://di42ln5csmt5f.cloudfront.net/medium/image_gallery/1796197546vTw3.png -- 600x908
+			//   https://lens-prod-medias.s3.amazonaws.com/image_gallery/1796197546vTw3.png -- 2626x3972
+			// https://di42ln5csmt5f.cloudfront.net/extra-large/image_gallery/1796197546vTw3.png -- 1000x1513
+			//   https://lens-prod-medias.s3.amazonaws.com/image_gallery/1796197546vTw3.png -- 2626x3972
+			return src.replace(/:\/\/[^/]+\/+[-a-z]+\/+(image_gallery\/+[0-9]+[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://lens-prod-medias.s3.amazonaws.com/$1");
+		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			// http://www.lookalikes.info/umbraco/ImageGen.ashx?image=/media/97522/nick%20hewer%20-%20mark%20brown.jpeg&width=250&constrain=true
