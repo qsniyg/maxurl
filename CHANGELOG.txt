@@ -6,13 +6,13 @@ New features:
 
 Improvements:
 
- * Various improvements/fixes to existing rules (including Patreon)
+ * Various improvements/fixes to existing rules (including Patreon, YouTube)
 
 Bugfixes:
 
  * Fix source elements being ignored as sources when popping up for video tags
 
-Special thanks to GHVirus, exurd, kapa-fanta, rudolphos, iotaOmicron, fyhtma, sn3akyb3ar, a-random-lemurian, Froktime, Regis for their contributions and reports for this release
+Special thanks to GHVirus, exurd, kapa-fanta, rudolphos, iotaOmicron, fyhtma, sn3akyb3ar, a-random-lemurian, Froktime, Regis, FecklessFeck for their contributions and reports for this release
 
 ---
 

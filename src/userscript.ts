@@ -34060,6 +34060,11 @@ var $$IMU_EXPORT$$;
 			domain_nosub === "ggpht.com") {
 			newsrc = src;
 
+			let baseobj = {
+				url: newsrc,
+				can_head: false // 404
+			};
+
 			if (!(/^[a-z]+:\/\/[^/]+\/+[^/?#=%]{30,}(?:=|%3D)x[0-9]+-y[0-9]+-z[0-9]+-t[^-/?#]{23,}(?:[?#].*)?$/.test(src))) {
 				newsrc = keep_queries(src.replace(/#.*$/, ""), ["key"])
 					.replace(/\/[swh][0-9]*(-[^/]*]*)?\/([^/]*)$/, "/s0/$2")
@@ -34067,10 +34072,18 @@ var $$IMU_EXPORT$$;
 				newsrc = add_queries(newsrc, {"imgmax": "0"});
 			}
 
-			return {
-				url: newsrc,
-				can_head: false // 404
-			};
+			if (newsrc !== src) {
+				baseobj.url = newsrc;
+				return baseobj;
+			}
+
+			// thanks to Froktime and FecklessFeck on github: https://github.com/qsniyg/maxurl/issues/1649#issuecomment-7442585250
+			// https://yt3.ggpht.com/PViOye0p5EsA4DbBagHfORHZVFR89Ax384vu111r7ReddpHhQvwGwQTS17jfvtM3vtw9MK41kfT8ug=s0?imgmax=0 -- 3.6MB
+			//   https://lh3.ggpht.com/PViOye0p5EsA4DbBagHfORHZVFR89Ax384vu111r7ReddpHhQvwGwQTS17jfvtM3vtw9MK41kfT8ug=s0?imgmax=0 -- 4.5MB, higher quality
+			newsrc = src.replace(/^([a-z]+:\/\/)yt([0-9]+\.)/, "$1lh$2");
+
+			baseobj.url = newsrc;
+			return baseobj;
 		}
 
 		if (domain === "ssl.gstatic.com") {
