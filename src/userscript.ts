@@ -37529,6 +37529,9 @@ var $$IMU_EXPORT$$;
 			// thanks to anonymous for reporting:
 			// https://img.bdg.com/uploads/image/2026/11/17/7affa2bd/header.jpg?tr=w-295,h-295,dpr-2
 			(domain === "img.bdg.com" && /\/uploads\/+image\//.test(src)) ||
+			// thanks to iotaOmicron on github: https://github.com/qsniyg/maxurl/issues/1671
+			// https://images.platforum.cloud/uploads/20181110/9aa6c0168441662984f8108ff34680b2.jpg?auto=webp&fit=bounds&format=pjpg&height=1920&optimize=high&width=1920
+			(domain === "images.platforum.cloud" && string_indexof(src, "/uploads/") >= 0) ||
 			// http://us.jimmychoo.com/dw/image/v2/AAWE_PRD/on/demandware.static/-/Sites-jch-master-product-catalog/default/dw70b1ebd2/images/rollover/LIZ100MPY_120004_MODEL.jpg?sw=245&sh=245&sm=fit
 			// https://www.aritzia.com/on/demandware.static/-/Library-Sites-Aritzia_Shared/default/dw3a7fef87/seasonal/ss18/ss18-springsummercampaign/ss18-springsummercampaign-homepage/hptiles/tile-wilfred-lrg.jpg
 			src.match(/\/demandware\.static\//) ||
