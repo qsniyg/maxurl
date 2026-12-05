@@ -138438,6 +138438,17 @@ var $$IMU_EXPORT$$;
 			return src.replace(/:\/\/[^/]+\/+[-a-z]+\/+(image_gallery\/+[0-9]+[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://lens-prod-medias.s3.amazonaws.com/$1");
 		}
 
+		if (domain === "static.soov.ee") {
+			// thanks to Froktime and rudolphos: https://github.com/qsniyg/maxurl/issues/1589
+			// https://static.soov.ee/listing/1_11_D4sMa5TbcmEv1773128801.jpg
+			//   https://static.soov.ee/listing/0_0_D4sMa5TbcmEv1773128801.jpg
+			// https://static.soov.ee/listing/1_10_D4sMa5TbcmEv1773128801.jpg
+			//   https://static.soov.ee/listing/0_0_D4sMa5TbcmEv1773128801.jpg
+			// https://static.soov.ee/listing/1_12_D4sMa5TbcmEv1773128801.jpg
+			//   https://static.soov.ee/listing/0_0_D4sMa5TbcmEv1773128801.jpg
+			return src.replace(/(\/listing\/+)[0-9]+_[0-9]+_([0-9a-zA-Z]{10,}\.)/, "$10_0_$2");
+		}
+
 
 
 
