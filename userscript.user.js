@@ -34324,6 +34324,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			// thanks to iotaOmicron on github: https://github.com/qsniyg/maxurl/issues/1671
 			// https://images.platforum.cloud/uploads/20181110/9aa6c0168441662984f8108ff34680b2.jpg?auto=webp&fit=bounds&format=pjpg&height=1920&optimize=high&width=1920
 			(domain === "images.platforum.cloud" && string_indexof(src, "/uploads/") >= 0) ||
+			// thanks to Froktime and fyhtma on github: https://github.com/qsniyg/maxurl/issues/1620
+			// https://kuvat.kaleva.media/images/v1/kalevacdn/Jr5gDObdIRh-Y3n48cgDNZ1q6Q1zyZYWcxpHd9aoIB_ObROVkTsnMSXpgJdb8kmpO-gxYe7P4QxSk6l5y07nVVAHJjlt0Dhc9wdrvZQFQHkPfe6zKQC9jYxXK0v4D_G-h4R6L_661-vZGl8YsHsRgJjEsTLj0XQxXnTbX21aqg.jpg
+			// https://kuvat.kaleva.media/images/v1/kalevacdn/Gyyg06awv5rSp47Zsz5sts-gDOLeW-96fE2aiYrzs96JGVldds7TV8BwV_xa1TF0F2xCs9-ZE0Nq2xV8X4xrouwzzPMpmtj-P7QqD-XkQOpTvqrmdfFraPpHCxejp_gs5dywJTnYMxPaJVkOPz9dr_mYZfgGuoqM7YGxLaUR_8mFXhyldeEVRlA.jpg?format=jpeg&quality=80&width=4000&height=2393&mode=fit
+			//   https://kuvat.kaleva.media/images/v1/kalevacdn/Gyyg06awv5rSp47Zsz5sts-gDOLeW-96fE2aiYrzs96JGVldds7TV8BwV_xa1TF0F2xCs9-ZE0Nq2xV8X4xrouwzzPMpmtj-P7QqD-XkQOpTvqrmdfFraPpHCxejp_gs5dywJTnYMxPaJVkOPz9dr_mYZfgGuoqM7YGxLaUR_8mFXhyldeEVRlA.jpg
+			(domain === "kuvat.kaleva.media" && /\/images\/+v1\//.test(src)) ||
 			// http://us.jimmychoo.com/dw/image/v2/AAWE_PRD/on/demandware.static/-/Sites-jch-master-product-catalog/default/dw70b1ebd2/images/rollover/LIZ100MPY_120004_MODEL.jpg?sw=245&sh=245&sm=fit
 			// https://www.aritzia.com/on/demandware.static/-/Library-Sites-Aritzia_Shared/default/dw3a7fef87/seasonal/ss18/ss18-springsummercampaign/ss18-springsummercampaign-homepage/hptiles/tile-wilfred-lrg.jpg
 			src.match(/\/demandware\.static\//) ||
@@ -123824,9 +123829,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				return decodeuri_ifneeded(newsrc);
 		}
 		if (domain_nosub === "kuwo.cn" && /^img[0-9]*\./.test(domain)) {
-			// thanks to anonymous for reporting:
+			// thanks to anonymous for reporting, adz on discord: https://github.com/qsniyg/maxurl/issues/1283
 			// https://img3.kuwo.cn/star/albumcover/500/s4s35/8/87830773.jpg
 			//   https://img3.kuwo.cn/star/albumcover/0/s4s35/8/87830773.jpg -- 1000
+			// https://img2.kuwo.cn/star/albumcover/500/14/6/3798189329.jpg
+			//   https://img2.kuwo.cn/star/albumcover/0/14/6/3798189329.jpg -- 3000x3000
 			return src.replace(/(\/star\/+albumcover\/+)[0-9]+\/+/, "$10/");
 		}
 		if (domain_nosub === "kiwi99.space" && /^cdn[0-9]*\./.test(domain)) {
@@ -124614,7 +124621,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return src.replace(/:\/\/[^/]+\/+[-a-z]+\/+(image_gallery\/+[0-9]+[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://lens-prod-medias.s3.amazonaws.com/$1");
 		}
 		if (domain === "static.soov.ee") {
-			// thanks to Froktime and rudolphos: https://github.com/qsniyg/maxurl/issues/1589
+			// thanks to Froktime and rudolphos on github: https://github.com/qsniyg/maxurl/issues/1589
 			// https://static.soov.ee/listing/1_11_D4sMa5TbcmEv1773128801.jpg
 			//   https://static.soov.ee/listing/0_0_D4sMa5TbcmEv1773128801.jpg
 			// https://static.soov.ee/listing/1_10_D4sMa5TbcmEv1773128801.jpg
