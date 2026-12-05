@@ -22018,16 +22018,23 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nowww === "gstatic.com" && /\/marketing-cms\/+assets\/+images\//.test(src)) ||
 			domain_nosub === "ggpht.com") {
 			newsrc = src;
+			var baseobj_1 = {
+				url: newsrc,
+				can_head: false // 404
+			};
 			if (!(/^[a-z]+:\/\/[^/]+\/+[^/?#=%]{30,}(?:=|%3D)x[0-9]+-y[0-9]+-z[0-9]+-t[^-/?#]{23,}(?:[?#].*)?$/.test(src))) {
 				newsrc = keep_queries(src.replace(/#.*$/, ""), ["key"])
 					.replace(/\/[swh][0-9]*(-[^/]*]*)?\/([^/]*)$/, "/s0/$2")
 					.replace(/(?:(?:=|%3D)[^/?]*)?(\?.*)?$/, "=s0$1");
 				newsrc = add_queries(newsrc, { "imgmax": "0" });
 			}
-			return {
-				url: newsrc,
-				can_head: false // 404
-			};
+			if (newsrc !== src) {
+				baseobj_1.url = newsrc;
+				return baseobj_1;
+			}
+			newsrc = src.replace(/^([a-z]+:\/\/)yt([0-9]+\.)/, "$1lh$2");
+			baseobj_1.url = newsrc;
+			return baseobj_1;
 		}
 		if (domain === "ssl.gstatic.com") {
 			if (/\/docs\/+common\/+[^/]+\.svg(?:[?#].*)?$/.test(src)) {
@@ -23318,13 +23325,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (parent_1) {
 				var videoconfig = parent_1.getAttribute("data-config-video");
 				var videojson = JSON_parse(decode_entities(videoconfig));
-				var baseobj_1 = {
+				var baseobj_2 = {
 					extra: {
 						created_date: videojson.addedOn
 					}
 				};
 				if (videojson.updatedOn)
-					baseobj_1.extra.updated_date = videojson.updatedOn;
+					baseobj_2.extra.updated_date = videojson.updatedOn;
 				var urls_4 = [
 					{
 						url: videojson.alexandriaUrl.replace(/{variant}/, "playlist.m3u8"),
@@ -23334,7 +23341,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: videojson.alexandriaUrl.replace(/{variant}/, "thumbnail")
 					}
 				];
-				return fillobj_urls(urls_4, baseobj_1);
+				return fillobj_urls(urls_4, baseobj_2);
 			}
 		}
 		if (domain_nosub === "sqspcdn.com") {
@@ -23969,6 +23976,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain === "assets-labs.zeta-ai.io" && string_indexof(src, "/assets/") >= 0) ||
 			domain === "cdn.cosmos.so" ||
 			(domain === "img.bdg.com" && /\/uploads\/+image\//.test(src)) ||
+			(domain === "images.platforum.cloud" && string_indexof(src, "/uploads/") >= 0) ||
+			(domain === "kuvat.kaleva.media" && /\/images\/+v1\//.test(src)) ||
 			src.match(/\/demandware\.static\//) ||
 			src.match(/\?i10c=[^/]*$/) ||
 			/^[a-z]+:\/\/[^?]*\/wp(?:-content\/+(?:uploads|blogs.dir)|\/+uploads)\//.test(src)
@@ -25472,7 +25481,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nosub === "zhimg.com" &&
 			domain.match(/pic[0-9a-z]\.zhimg\.com/)) {
-			var baseobj_2 = {
+			var baseobj_3 = {
 				url: src,
 				headers: {
 					Referer: ""
@@ -25485,20 +25494,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			newsrc = src.replace(/(:\/\/[^/]+\/+)[0-9]+\/+/, "$1")
 				.replace(/\/((?:v[0-9]*-)?[0-9a-f]+)(?:_[^/._]*)?(\.[^/.]*)$/, "/$1_r$2");
 			if (newsrc !== src) {
-				baseobj_2.url = newsrc;
-				return baseobj_2;
+				baseobj_3.url = newsrc;
+				return baseobj_3;
 			}
 			newsrc = src.replace(/\.webp(?:[?#].*)?$/, ".jpg");
 			if (newsrc !== src) {
-				baseobj_2.url = newsrc;
-				return baseobj_2;
+				baseobj_3.url = newsrc;
+				return baseobj_3;
 			}
 			newsrc = src.replace(/(\/(?:v[0-9]*-)?[0-9a-f]+)(?:_r)\.[a-z]+(?:[?#].*)?$/, "$1");
 			if (newsrc !== src) {
-				baseobj_2.url = newsrc;
-				return baseobj_2;
+				baseobj_3.url = newsrc;
+				return baseobj_3;
 			}
-			return baseobj_2;
+			return baseobj_3;
 		}
 		if (domain === "img.hb.aicdn.com" ||
 			domain === "hbimg.huabanimg.com" ||
@@ -26485,7 +26494,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				url: src,
 				bad_if: bad_if
 			};
-			var baseobj_3 = {
+			var baseobj_4 = {
 				url: src,
 				bad_if: bad_if
 			};
@@ -26504,7 +26513,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				obj_1.url = newsrc;
 				return [
 					obj_1,
-					baseobj_3
+					baseobj_4
 				];
 			}
 			return obj_1;
@@ -28412,10 +28421,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "nyafuu.org" && /^archive-media/.test(domain)) ||
 			(domain === "arch.b4k.dev" && string_indexof(src, "/media/") >= 0) ||
 			domain_nowww === "archiveofsins.com") {
-			var baseobj_4 = {};
+			var baseobj_5 = {};
 			if (domain_nowww === "thebarchive.com" ||
 				domain_nowww === "archiveofsins.com") {
-				baseobj_4 = {
+				baseobj_5 = {
 					headers: {
 						Referer: "https://" + domain + "/"
 					}
@@ -28425,9 +28434,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (newsrc !== src && domain_nosub === "b4k.dev")
 				newsrc = newsrc.replace(/\/media\/+([^/]+\/+image\/+)[0-9]{4}\/+[0-9]{2}\/+/, "/$1");
 			if (newsrc !== src)
-				return fillobj_urls(add_full_extensions(newsrc), baseobj_4);
-			baseobj_4.url = src;
-			return baseobj_4;
+				return fillobj_urls(add_full_extensions(newsrc), baseobj_5);
+			baseobj_5.url = src;
+			return baseobj_5;
 		}
 		if (domain === "arch.b4k.co") {
 			newsrc = src.replace(/^[a-z]+:\/\/[^/]+\/+files\/+([^/]+)\/+thumb\/+[0-9]+\/+[0-9]+\/+([0-9]+s\.[^/.]*)$/, "https://i.4cdn.org/$1/$2");
@@ -31484,7 +31493,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nowww === "hamster.is" ||
 			domain_nowww === "trafficimage.club" ||
 			domain_nowww === "image-bugs.com") {
-			var baseobj_5 = {
+			var baseobj_6 = {
 				headers: {
 					"Accept": "*/*",
 					"Referer": "https://" + domain + "/",
@@ -31493,10 +31502,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 			newsrc = src.replace(/\.(?:th|md)(\.[^/.]*)$/, "$1");
 			if (newsrc !== src)
-				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], false), baseobj_5);
+				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], false), baseobj_6);
 			newsrc = src.replace(/\.fr(\.[^/.]*)$/, "$1");
 			if (newsrc !== src)
-				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], true), baseobj_5);
+				return fillobj_urls(add_full_extensions(newsrc, ["mp4"], true), baseobj_6);
 		}
 		if (domain_nowww === "imgpile.com" && /\/images\//.test(src)) {
 			return {
@@ -31730,7 +31739,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				try {
 					var item = data.itemInfo.itemStruct;
 					var caption = item.desc;
-					var baseobj_6 = {
+					var baseobj_7 = {
 						extra: {
 							caption: caption
 						},
@@ -31745,9 +31754,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						can_head: false,
 					};
 					if (data.metaParams && data.metaParams.canonicalHref) {
-						baseobj_6.extra.page = data.metaParams.canonicalHref;
+						baseobj_7.extra.page = data.metaParams.canonicalHref;
 					} else {
-						baseobj_6.extra.page = "https://www.tiktok.com/@" + item.author.uniqueId + "/video/" + item.id;
+						baseobj_7.extra.page = "https://www.tiktok.com/@" + item.author.uniqueId + "/video/" + item.id;
 					}
 					var urls_6 = [];
 					for (var _i = 0, _a = item.video.bitrateInfo; _i < _a.length; _i++) {
@@ -31770,7 +31779,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							}
 						});
 					}
-					var finalobj = fillobj_urls(urls_6, baseobj_6);
+					var finalobj = fillobj_urls(urls_6, baseobj_7);
 					for (var _b = 0, finalobj_1 = finalobj; _b < finalobj_1.length; _b++) {
 						var obj_3 = finalobj_1[_b];
 						common_functions["set_tiktok_vid_filename"](obj_3);
@@ -31991,25 +32000,25 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 		}
 		if ((domain_nosub === "muscdn.com" || domain_nosub === "tiktokcdn.com") && /^v[0-9]+m?\./.test(domain)) {
-			var baseobj_7 = {
+			var baseobj_8 = {
 				url: src,
 				video: true,
 				can_head: false // 503 sometimes
 			};
-			common_functions["set_tiktok_vid_filename"](baseobj_7);
+			common_functions["set_tiktok_vid_filename"](baseobj_8);
 			if (options.do_request && options.cb && options.rule_specific && options.rule_specific.tiktok_no_watermarks) {
 				common_functions["get_best_tiktok_url"](api_cache, options.do_request, src, function(newurl) {
 					if (newurl) {
-						baseobj_7.url = newurl;
+						baseobj_8.url = newurl;
 					}
-					common_functions["set_tiktok_vid_filename"](baseobj_7);
-					options.cb(baseobj_7);
+					common_functions["set_tiktok_vid_filename"](baseobj_8);
+					options.cb(baseobj_8);
 				});
 				return {
 					waiting: true
 				};
 			} else {
-				return baseobj_7;
+				return baseobj_8;
 			}
 		}
 		if ((domain_nosub === "pstatp.com" ||
@@ -32393,7 +32402,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "cdn.strangemusicinc.net" ||
 			domain_nowww === "sublimet.com" ||
 			/^[a-z]+:\/\/[^/]+\/+[0-9]+-(?:home|large|thickbox|medium)_default\/+[^/.]+\.(?:jpg|webp)(?:[?#].*)?$/.test(src)) {
-			var baseobj_8 = {
+			var baseobj_9 = {
 				url: src
 			};
 			var prefix = "(://[^/]+/+";
@@ -32404,17 +32413,17 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				prefix += "en/+";
 			} else if (domain_nowww === "allbrandstoys.com") {
 				prefix += "ABT2/+";
-				baseobj_8.can_head = false; // hangs otherwise
+				baseobj_9.can_head = false; // hangs otherwise
 			}
 			newsrc = src.replace(/(\/img\/+p\/+(?:[0-9]\/+){1,}[0-9]+)[-_][^/.]*(\.[^/.]*)$/, "$1$2");
 			if (newsrc !== src) {
-				baseobj_8.url = newsrc;
-				return baseobj_8;
+				baseobj_9.url = newsrc;
+				return baseobj_9;
 			}
 			newsrc = src.replace(new RegExp(prefix + "[0-9]+(?:-[0-9]+)?)(?:[-_][^/]*?)?(\/[^/]*)$"), "$1$2");
 			if (newsrc !== src) {
-				baseobj_8.url = newsrc;
-				return baseobj_8;
+				baseobj_9.url = newsrc;
+				return baseobj_9;
 			}
 		}
 		if (domain_nowww === "desistore.cz") return src.replace(/(:\/\/[^/]+\/+[0-9]+)-[a-z]+_[a-z0-9]+\/+/, "$1/");
@@ -35650,13 +35659,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain_nowww === "laughspark.info") return src.replace(/\/thumbfiles\/[0-9]+X[0-9]+\//, "/uploadfiles/");
 		if (domain_nosub === "giphy.com" && domain.match(/^(?:media[0-9]*|i)\./)) {
-			var baseobj_9 = {
+			var baseobj_10 = {
 				url: src,
 				headers: {
 					Referer: "https://giphy.com/"
 				}
 			};
-			obj = baseobj_9;
+			obj = baseobj_10;
 			match = src.match(/\/media\/+([^/]{10,})\/+/);
 			if (match) {
 				var get_giphy_page = function(id) {
@@ -35664,7 +35673,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				};
 				id = match[1];
 				var page = get_giphy_page(id);
-				baseobj_9.extra = { page: page };
+				baseobj_10.extra = { page: page };
 				var query_giphy = function(id, cb) {
 					var cache_key = "giphy:" + id;
 					api_cache.fetch(cache_key, cb, function(done) {
@@ -35704,7 +35713,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						}
 						var images = data.images;
 						var get_image = function(obj) {
-							var ourobj = deepcopy(baseobj_9);
+							var ourobj = deepcopy(baseobj_10);
 							ourobj.url = obj.url;
 							return ourobj;
 						};
@@ -38192,7 +38201,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						"Content-Type": "image/jpeg"
 					}
 				}];
-			var baseobj_10 = {
+			var baseobj_11 = {
 				url: src,
 				bad_if: bad_if
 			};
@@ -38203,7 +38212,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: "https://www.imagebam.com/image/" + id,
 						is_pagelink: true
 					},
-					baseobj_10
+					baseobj_11
 				];
 			}
 			id = src.replace(/.*\/([0-9A-Z]+)_t\.[^/.]+$/, "$1");
@@ -38213,7 +38222,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: "https://www.imagebam.com/view/" + id,
 						is_pagelink: true
 					},
-					baseobj_10
+					baseobj_11
 				];
 			}
 		}
@@ -41454,7 +41463,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if ((domain_nosub === "fastpic.ru" || domain_nosub === "fastpic.org") &&
 			domain.match(/^i[0-9]*\./)) {
-			var baseobj_11 = {
+			var baseobj_12 = {
 				url: src,
 				extra: {},
 				headers: {
@@ -41467,7 +41476,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			match = src.match(/^[a-z]+:\/\/i([0-9]+)\.[^/]+\/+(?:thumb|big)\/+([0-9]{4}\/+[0-9]{4})\/+[0-9a-f]{2}\/+(_?[0-9a-f]{10,}\.[a-z]+)(?:[?#].*)?$/);
 			if (match) {
 				page = "https://fastpic.org/view/" + match[1] + "/" + match[2] + "/" + match[3].replace(/\.jpeg$/, ".jpg") + ".html";
-				baseobj_11.extra.page = page;
+				baseobj_12.extra.page = page;
 			}
 			if (page && /:\/\/[^/]+\/+thumb\//.test(src)) {
 				return [
@@ -41475,13 +41484,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						url: page,
 						is_pagelink: true
 					},
-					baseobj_11
+					baseobj_12
 				];
 			}
 			newsrc = src.replace(/(:\/\/[^/]*\/)thumb(\/.*\.)jpeg/, "$1big$2jpg?noht=1");
 			if (newsrc !== src)
-				return fillobj_urls([newsrc, src], baseobj_11);
-			return baseobj_11;
+				return fillobj_urls([newsrc, src], baseobj_12);
+			return baseobj_12;
 		}
 		if (domain_nowww === "fastpic.ru" || domain_nowww === "fastpic.org") {
 			newsrc = website_query({
@@ -42549,7 +42558,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nosub === "hometownnudes.com" ||
 			domain_nosub === "eroticmetart.com"
 		) {
-			var baseobj_12 = {
+			var baseobj_13 = {
 				headers: {
 					Referer: "http://" + domain_nosub + "/"
 				},
@@ -42559,13 +42568,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 			newsrc = src.replace(/\.webp([?#].*)?$/, ".jpg$1");
 			if (newsrc !== src) {
-				baseobj_12.url = newsrc;
-				return baseobj_12;
+				baseobj_13.url = newsrc;
+				return baseobj_13;
 			}
 			newsrc = src.replace(/(\/content\/+[^/]*\/+)(?:[^/]*\/+[^/]*\/+)?(?:tn@[^/]*|[0-9]+|main(?:@[^/]*)?)\/+((?:[^/.]+_)?[0-9]+\.[^/.]*)$/, "$1full/$2");
 			if (newsrc !== src) {
-				baseobj_12.url = newsrc;
-				return baseobj_12;
+				baseobj_13.url = newsrc;
+				return baseobj_13;
 			}
 		}
 		if (domain_nowww === "barahla.net") return src.replace(/(\/images\/photo\/[0-9]+\/[0-9]+\/[0-9]+\/)(?:[a-z]+\/)?([0-9]+)(?:_[a-z]+)?(\.[^/.]*)$/, "$1big/$2_big$3");
@@ -42981,11 +42990,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					},
 					src
 				];
-				var baseobj_13 = {};
+				var baseobj_14 = {};
 				var match = src.match(/\/([0-9]+)-[^/]+\.[^/.]+(?:[?#].*)?$/);
 				if (match) {
 					id = match[1];
-					baseobj_13.extra = {
+					baseobj_14.extra = {
 						page: "https://www.123rf.com/photo_" + id + ".html"
 					};
 					if (options.do_request && options.cb) {
@@ -42993,25 +43002,25 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							url: "https://www.123rf.com/photo_" + id + ".html",
 						}, function(data) {
 							if (data) {
-								baseobj_13 = data;
+								baseobj_14 = data;
 							}
-							return options.cb(fillobj_urls(urls, baseobj_13));
+							return options.cb(fillobj_urls(urls, baseobj_14));
 						}, function(done, resp, cache_key) {
 							var match = resp.responseText.match(/dataLayer\.push\({[\s\S]+?["']product_name["']:\s*["'](.*?)["'],/);
-							baseobj_13.extra.page = resp.finalUrl;
+							baseobj_14.extra.page = resp.finalUrl;
 							if (match) {
-								baseobj_13.extra.caption = match[1];
+								baseobj_14.extra.caption = match[1];
 							} else {
 								console_warn(cache_key, "Unable to find match in", resp);
 							}
-							done(baseobj_13, 24 * 60 * 60);
+							done(baseobj_14, 24 * 60 * 60);
 						});
 						return {
 							waiting: true
 						};
 					}
 				}
-				return fillobj_urls(urls, baseobj_13);
+				return fillobj_urls(urls, baseobj_14);
 			}
 		}
 		if (domain_nowww === "chenderroad.com") {
@@ -45587,7 +45596,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain === "images.spicyadulttools.com") return src.replace(/\/images\/+thumb\/+([0-9]+\.[^/.]*)(?:[?#].*)?$/, "/images/full/$1");
 		if (domain_nosub === "trafficdeposit.com" &&
 			domain.match(/^[sb][0-9]*\./)) {
-			var baseobj_14 = {
+			var baseobj_15 = {
 				url: src,
 				extra: {}
 			};
@@ -45595,9 +45604,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			match = src.match(/^[a-z]+:\/\/[^/]+\/+(?:blog|pivi)\/+(?:[0-9]+\/+[0-9]+\/+)?(?:vid|img)\/+(?:[0-9a-zA-Z]+\/+[0-9]+\/+)?(?:[0-9a-f]+|porn-collection)\/+([0-9a-f]{10,})\/+[^/]+$/);
 			if (match) {
 				id = match[1];
-				baseobj_14.extra.page = "https://sxyprn.com/post/" + id + ".html";
+				baseobj_15.extra.page = "https://sxyprn.com/post/" + id + ".html";
 				urls.push({
-					url: baseobj_14.extra.page,
+					url: baseobj_15.extra.page,
 					is_pagelink: true
 				});
 			}
@@ -45606,7 +45615,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				urls.push(newsrc);
 			}
 			urls.push(src);
-			return fillobj_urls(urls, baseobj_14);
+			return fillobj_urls(urls, baseobj_15);
 		}
 		if (domain_nosub === "sxyprn.com") {
 			newsrc = website_query({
@@ -53700,10 +53709,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			regex = /(\/live\/+cover_images\/+.*_)([0-9]+x[0-9]+)(\.[^/.]+)(?:[?#].*)?$/;
 			match = src.match(regex);
 			if (match) {
-				var baseobj_15 = { url: src };
+				var baseobj_16 = { url: src };
 				var idmatch = src.match(/\/live\/+cover_images\/+[^/]+\/+([^/_]{5,15})_/);
 				if (idmatch) {
-					baseobj_15.extra = { page: "https://www.bitchute.com/video/" + idmatch[1] + "/" };
+					baseobj_16.extra = { page: "https://www.bitchute.com/video/" + idmatch[1] + "/" };
 				}
 				var sizes = [
 					"1280x720",
@@ -53718,14 +53727,14 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var newurls = [];
 				array_foreach(sizes, function(size) {
 					if (urlsize < sizetoint(size)) {
-						var obj = deepcopy(baseobj_15);
+						var obj = deepcopy(baseobj_16);
 						obj.url = src.replace(regex, "$1" + size + "$3");
 						newurls.push(obj);
 					}
 				});
-				if (idmatch && baseobj_15.extra && baseobj_15.extra.page) {
+				if (idmatch && baseobj_16.extra && baseobj_16.extra.page) {
 					newurls.unshift({
-						url: baseobj_15.extra.page,
+						url: baseobj_16.extra.page,
 						is_pagelink: true
 					});
 				}
@@ -53734,8 +53743,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 				var videourl = src.replace(/^[a-z]+:\/\/static-([0-9])\.bitchute\.com\/+live\/+cover_images\/+([^/]+\/+[^/_]{5,15})_[0-9]+x[0-9]+\..*/, "https://seed$100.bitchute.com/$2.mp4");
 				if (videourl !== src) {
-					baseobj_15.url = videourl;
-					return baseobj_15;
+					baseobj_16.url = videourl;
+					return baseobj_16;
 				}
 			}
 		}
@@ -55605,9 +55614,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					"d21ld3wfckjpu2.cloudfront.net/appleticktbox": "https://appleticktbox.s3.amazonaws.com/",
 					"media.hswstatic.com/content.hswstatic.com": "http://content.hswstatic.com/",
 				};
-				var baseobj_16 = {};
+				var baseobj_17 = {};
 				if (domain_nosub === "privacy.com.br") {
-					baseobj_16 = {
+					baseobj_17 = {
 						headers: {
 							Referer: "https://" + domain_nosub + "/"
 						}
@@ -55632,7 +55641,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!/[?&]Signature=/i.test(src))
 						urls_12.push(host + base64_encode(JSON_stringify(json)));
 					if (urls_12.length > 0)
-						return fillobj_urls(urls_12, baseobj_16);
+						return fillobj_urls(urls_12, baseobj_17);
 				} catch (e) {
 					console_error(e);
 				}
@@ -59693,12 +59702,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var urls = [];
 				array_extend(urls, objs.watermark);
 				array_extend(urls, objs.smaller);
-				var baseobj_18 = {
+				var baseobj_19 = {
 					extra: {
 						page: "https://www.imago-images.de/st/" + match[1]
 					}
 				};
-				return fillobj_urls(urls, baseobj_18);
+				return fillobj_urls(urls, baseobj_19);
 			}
 		}
 		if (domain_nowww === "banned.video" ||
@@ -70499,16 +70508,16 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (match) {
 						var page_4 = JSON_parse(match[1]);
 						if (!/^https?:\/\/(?:[^/]*\.)?facecheck\.id\//.test(page_4)) {
-							var baseobj_19 = {
+							var baseobj_20 = {
 								url: origsrc,
 								extra: {
 									page: page_4
 								}
 							};
 							if (looks_like_valid_link(page_4, true)) {
-								return [page_4, baseobj_19];
+								return [page_4, baseobj_20];
 							} else {
-								return baseobj_19;
+								return baseobj_20;
 							}
 						}
 					}
@@ -74759,7 +74768,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							video: "hls"
 						});
 						urls_21.push(json_15.thumbnailUrl[json_15.thumbnailUrl.length - 1]);
-						var baseobj_20 = {
+						var baseobj_21 = {
 							extra: {
 								caption: json_15.description,
 								author_username: json_15.name,
@@ -74767,7 +74776,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								created_date: new Date(json_15.uploadDate).getTime()
 							}
 						};
-						return done(fillobj_urls(urls_21, baseobj_20), 6 * 60 * 60);
+						return done(fillobj_urls(urls_21, baseobj_21), 6 * 60 * 60);
 					}
 					console_error(cache_key, "Unable to find ldjson match for", resp);
 					return done(null, false);
@@ -75824,6 +75833,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nosub === "penguin.com.au" && /^cdn[0-9]*\./.test(domain)) {
 			return src.replace(/(:\/\/[^/]+\/+covers\/+)[0-9]+\/+/, "$1original/");
 		}
+		if (domain === "di42ln5csmt5f.cloudfront.net") return src.replace(/:\/\/[^/]+\/+[-a-z]+\/+(image_gallery\/+[0-9]+[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://lens-prod-medias.s3.amazonaws.com/$1");
+		if (domain === "static.soov.ee") return src.replace(/(\/listing\/+)[0-9]+_[0-9]+_([0-9a-zA-Z]{10,}\.)/, "$10_0_$2");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
