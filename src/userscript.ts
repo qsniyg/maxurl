@@ -138490,10 +138490,12 @@ var $$IMU_EXPORT$$;
 			// https://mudae.net/covers/thumbnails/5373202/_AZ1eZT~kkHAR0VYV.png?sm
 			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png
 			// https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png?sm -- 95KB
-			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png -- 412KB
+			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png -- 412.5KB
+			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png?og -- 412.8KB
 			// https://mudae.net/uploads/thumbnails/7762218/xv3Y1-d~oKHk3YL.png
-			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png -- 225x350
-			return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2");
+			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png -- 225x350, 140KB
+			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png?og -- 225x350, 182KB
+			return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
 		}
 
 
