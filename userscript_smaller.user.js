@@ -23978,6 +23978,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain === "img.bdg.com" && /\/uploads\/+image\//.test(src)) ||
 			(domain === "images.platforum.cloud" && string_indexof(src, "/uploads/") >= 0) ||
 			(domain === "kuvat.kaleva.media" && /\/images\/+v1\//.test(src)) ||
+			domain === "p2.bahamut.com.tw" ||
 			src.match(/\/demandware\.static\//) ||
 			src.match(/\?i10c=[^/]*$/) ||
 			/^[a-z]+:\/\/[^?]*\/wp(?:-content\/+(?:uploads|blogs.dir)|\/+uploads)\//.test(src)
@@ -73251,6 +73252,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 		}
 		if (domain_nowww === "goonbox.cr") {
+			if (/\/assets\/+desktop-[^/]+\./.test(src))
+				return {
+					url: src,
+					bad: "mask" // background
+				};
 			var query_goonbox_img_1 = function(id, cb) {
 				api_query("goonbox:" + id, {
 					url: "https://" + domain_nosub + "/api/images/" + id,
@@ -73273,6 +73279,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							updated_date: new Date(resp.image.updated_at).getTime(),
 							author_username: resp.image.user.username,
 							page: "https://" + domain + "/img/" + id
+						},
+						headers: {
+							Referer: "https://" + domain_nowww + "/img/" + id
 						}
 					};
 					return done(obj, 6 * 60 * 60);
@@ -75835,6 +75844,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain === "di42ln5csmt5f.cloudfront.net") return src.replace(/:\/\/[^/]+\/+[-a-z]+\/+(image_gallery\/+[0-9]+[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://lens-prod-medias.s3.amazonaws.com/$1");
 		if (domain === "static.soov.ee") return src.replace(/(\/listing\/+)[0-9]+_[0-9]+_([0-9a-zA-Z]{10,}\.)/, "$10_0_$2");
+		if (domain_nowww === "meee.com.tw") {
+			match = src.match(/:\/\/[^/]+\/+([^/.?#]{7})(?:[?#].*)?$/);
+			if (match)
+				return "https://i." + domain_nosub + "/" + match[1] + ".jpg";
+		}
+		if (domain_nosub === "bahamut.com.tw" && /^avatar[0-9]*\./.test(domain)) {
+			return src.replace(/(\/avataruserpic\/.*)_s\./, "$1.");
+		}
+		if (domain_nowww === "mudae.net") return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
