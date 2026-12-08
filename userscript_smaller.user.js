@@ -75852,7 +75852,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nosub === "bahamut.com.tw" && /^avatar[0-9]*\./.test(domain)) {
 			return src.replace(/(\/avataruserpic\/.*)_s\./, "$1.");
 		}
-		if (domain_nowww === "mudae.net") return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2");
+		if (domain_nowww === "mudae.net") return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
