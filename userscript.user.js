@@ -124656,6 +124656,16 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			//   https://avatar2.bahamut.com.tw/avataruserpic/l/l/llllllilllll/llllllilllll.png
 			return src.replace(/(\/avataruserpic\/.*)_s\./, "$1.");
 		}
+		if (domain_nowww === "mudae.net") {
+			// thanks to xrock on discord:
+			// https://mudae.net/covers/thumbnails/5373202/_AZ1eZT~kkHAR0VYV.png?sm
+			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png
+			// https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png?sm -- 95KB
+			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png -- 412KB
+			// https://mudae.net/uploads/thumbnails/7762218/xv3Y1-d~oKHk3YL.png
+			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png -- 225x350
+			return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2");
+		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			// http://www.lookalikes.info/umbraco/ImageGen.ashx?image=/media/97522/nick%20hewer%20-%20mark%20brown.jpeg&width=250&constrain=true

@@ -138485,6 +138485,17 @@ var $$IMU_EXPORT$$;
 			return src.replace(/(\/avataruserpic\/.*)_s\./, "$1.");
 		}
 
+		if (domain_nowww === "mudae.net") {
+			// thanks to xrock on discord:
+			// https://mudae.net/covers/thumbnails/5373202/_AZ1eZT~kkHAR0VYV.png?sm
+			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png
+			// https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png?sm -- 95KB
+			//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png -- 412KB
+			// https://mudae.net/uploads/thumbnails/7762218/xv3Y1-d~oKHk3YL.png
+			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png -- 225x350
+			return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2");
+		}
+
 
 
 
