@@ -32938,6 +32938,12 @@ var $$IMU_EXPORT$$;
 			// https://media.rolex.com/image/upload/q_auto/f_auto/c_limit,w_1600/v1786439098/rolexcom/collection/family-pages/classic-watches/day-date/family-page/2026/classic-watches-day-date-m228236-0018-cover-v2-portrait
 			//   https://media.rolex.com/image/upload/rolexcom/collection/family-pages/classic-watches/day-date/family-page/2026/classic-watches-day-date-m228236-0018-cover-v2-portrait
 			(domain === "media.rolex.com" && /\/image\/+upload\//.test(src)) ||
+			// thanks to anonymous for reporting:
+			// https://article.images.consumerreports.org/image/upload/w_652,f_auto,q_auto,ar_16:9,c_lfill/v1761856997/prod/content/dam/CRO-Images-2025/Shopping/CR-Shopping-InlineHero-Gifts-under-200-1125
+			//   https://article.images.consumerreports.org/image/upload/prod/content/dam/CRO-Images-2025/Shopping/CR-Shopping-InlineHero-Gifts-under-200-1125
+			// https://crdms.images.consumerreports.org/c_lfill,w_195,q_auto,f_auto,dpr_1/prod/products/cr/models/398936-drip-coffee-makers-ninja-specialty-cm401-10006616
+			//   https://crdms.images.consumerreports.org/prod/products/cr/models/398936-drip-coffee-makers-ninja-specialty-cm401-10006616
+			(domain_nosub === "consumerreports.org" && /\.images\./.test(domain)) ||
 			// thanks to karpuzikov on github: https://github.com/qsniyg/maxurl/issues/1066
 			// https://resource.logitechg.com/w_677,ar_1:1,c_limit,b_rgb:2f3132,q_auto,f_auto,dpr_auto/d_transparent.gif/content/dam/gaming/en/homepage/product-swatch-carousel/home-product-swatch-4.png?v=1
 			//   https://resource.logitechg.com/content/dam/gaming/en/homepage/product-swatch-carousel/home-product-swatch-4.png?v=1
@@ -54795,6 +54801,14 @@ var $$IMU_EXPORT$$;
 			// https://image.theregister.com/5285618.webp?imageId=5285618&x=0.00&y=0.00&cropw=100.00&croph=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=1058&height=626&format=webp
 			//   https://image.theregister.com/5285618.webp?width=-1&height=-1&format=jpg
 			domain === "image.theregister.com" ||
+			// thanks to anonymous for reporting:
+			// https://image.journalisten.no/?imageId=622586&width=1200
+			//   https://image.journalisten.no/?imageId=622586&height=-1
+			domain === "image.journalisten.no" ||
+			// thanks to anonymous for reporting:
+			// https://image.kampanje.com/?imageId=1046463&width=1200
+			//   https://image.kampanje.com/?imageId=1046463&height=-1
+			domain === "image.kampanje.com" ||
 			// https://www.dbstatic.no/68267011.jpg?imageId=68267011&x=0&y=0&cropw=100&croph=100&width=1024&height=1539
 			//   https://www.dbstatic.no/68267011.jpg -- 100x150
 			//   https://www.dbstatic.no/68267011.jpg?width=-1&height=-1 -- 1664x2500
@@ -73512,6 +73526,10 @@ var $$IMU_EXPORT$$;
 			// https://www.miumiu.com/content/dam/miumiu/2024/001_fashion_shows/SS25/MM_page/looks/003.jpg/jcr:content/renditions/miumiunux_color.1280.1280.jpg
 			//   https://www.miumiu.com/content/dam/miumiu/2024/001_fashion_shows/SS25/MM_page/looks/003.jpg
 			(domain_nowww === "miumiu.com" && /\/content\/+dam\//.test(src)) ||
+			// thanks to anonymous for reporting:
+			// https://www.zeiss.com/content/dam/chr/locations/germany/location/jena/location_jena_stories_doreen.jpg/_jcr_content/renditions/original.image_file.360.360.521,0,1441,920.file/location_jena_stories_doreen.jpg
+			//   https://www.zeiss.com/content/dam/chr/locations/germany/location/jena/location_jena_stories_doreen.jpg -- 1920x1080
+			(domain_nowww === "zeiss.com" && /\/content\/+dam\//.test(src)) ||
 			// https://www.hbo.com/content/dam/hbodata/documentaries/robin-williams-come-inside-my-mind/video-stills/trailer-68843906_PRO35_10.jpg/_jcr_content/renditions/cq5dam.web.1200.675.jpeg
 			//   https://www.hbo.com/content/dam/hbodata/documentaries/robin-williams-come-inside-my-mind/video-stills/trailer-68843906_PRO35_10.jpg
 			domain_nowww === "hbo.com") {
