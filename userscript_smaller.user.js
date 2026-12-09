@@ -21545,6 +21545,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "media-catalog.giglio.com" ||
 			(domain === "media.truereligion.com" && /\/image\/+upload\//.test(src)) ||
 			(domain === "media.rolex.com" && /\/image\/+upload\//.test(src)) ||
+			(domain_nosub === "consumerreports.org" && /\.images\./.test(domain)) ||
 			domain === "resource.logitechg.com") {
 			newsrc = src
 				.replace(/%2C/g, ",")
@@ -32346,6 +32347,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "image.jamtlandstidning.se" ||
 			domain === "image.euroman.dk" ||
 			domain === "image.theregister.com" ||
+			domain === "image.journalisten.no" ||
+			domain === "image.kampanje.com" ||
 			domain_nowww === "dbstatic.no") {
 			newsrc = src
 				.replace(/(:\/\/[^/]+\/+(?:images\/+)?[0-9]+\.[^/.?#]*)(?:[?#].*)?$/, "$1?width=-1&height=-1")
@@ -41413,6 +41416,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain === "about.hm.com" ||
 			domain_nowww === "prada.com" ||
 			(domain_nowww === "miumiu.com" && /\/content\/+dam\//.test(src)) ||
+			(domain_nowww === "zeiss.com" && /\/content\/+dam\//.test(src)) ||
 			domain_nowww === "hbo.com") {
 			return src.replace(/(\/[^/]*\.[^/.]*)\/(?:_jcr_content|jcr:content)\/renditions\/.*/, "$1");
 		}
