@@ -124686,6 +124686,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png?og -- 225x350, 182KB
 			return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
 		}
+		if (domain_nowww === "qvoice.co.uk") {
+			// thanks to anonymous for reporting:
+			// https://qvoice.co.uk/perch/resources/lm1-w315h473.jpeg
+			//   https://qvoice.co.uk/perch/resources/lm1.jpeg
+			return src.replace(/(\/perch\/+resources\/+[^/.]+)-w[0-9]+h[0-9]+\./, "$1.");
+		}
+		if (domain_nowww === "theseikoguy.com") {
+			// thanks to iotaOmicron on github: https://github.com/qsniyg/maxurl/issues/1674
+			// https://www.theseikoguy.com/media/thumbs/960/watches/ssv/SSVW097.jpg.webp
+			//   https://www.theseikoguy.com/media/watches/ssv/SSVW097.jpg
+			return src.replace(/(\/media\/+)thumbs\/+[0-9]+\/+([^?#]*?\.[a-zA-Z]+)(?:\.webp)?(?:[?#].*)?$/, "$1$2");
+		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			// http://www.lookalikes.info/umbraco/ImageGen.ashx?image=/media/97522/nick%20hewer%20-%20mark%20brown.jpeg&width=250&constrain=true

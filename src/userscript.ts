@@ -138516,6 +138516,20 @@ var $$IMU_EXPORT$$;
 			return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
 		}
 
+		if (domain_nowww === "qvoice.co.uk") {
+			// thanks to anonymous for reporting:
+			// https://qvoice.co.uk/perch/resources/lm1-w315h473.jpeg
+			//   https://qvoice.co.uk/perch/resources/lm1.jpeg
+			return src.replace(/(\/perch\/+resources\/+[^/.]+)-w[0-9]+h[0-9]+\./, "$1.");
+		}
+
+		if (domain_nowww === "theseikoguy.com") {
+			// thanks to iotaOmicron on github: https://github.com/qsniyg/maxurl/issues/1674
+			// https://www.theseikoguy.com/media/thumbs/960/watches/ssv/SSVW097.jpg.webp
+			//   https://www.theseikoguy.com/media/watches/ssv/SSVW097.jpg
+			return src.replace(/(\/media\/+)thumbs\/+[0-9]+\/+([^?#]*?\.[a-zA-Z]+)(?:\.webp)?(?:[?#].*)?$/, "$1$2");
+		}
+
 
 
 
