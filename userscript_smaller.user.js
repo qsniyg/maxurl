@@ -75857,6 +75857,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return src.replace(/(\/avataruserpic\/.*)_s\./, "$1.");
 		}
 		if (domain_nowww === "mudae.net") return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
+		if (domain_nowww === "qvoice.co.uk") return src.replace(/(\/perch\/+resources\/+[^/.]+)-w[0-9]+h[0-9]+\./, "$1.");
+		if (domain_nowww === "theseikoguy.com") return src.replace(/(\/media\/+)thumbs\/+[0-9]+\/+([^?#]*?\.[a-zA-Z]+)(?:\.webp)?(?:[?#].*)?$/, "$1$2");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
