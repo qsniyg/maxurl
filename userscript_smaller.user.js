@@ -2053,7 +2053,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				var headers_to_set = {};
 				if (data.imu_mode === "document" || data.imu_mode === "iframe") {
 					//headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9";
-					headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8";
+					//headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8";
+					headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8";
 					headers_to_set["Sec-Fetch-Dest"] = data.imu_mode === "document" ? "document" : "iframe";
 					headers_to_set["Sec-Fetch-Mode"] = "navigate";
 					headers_to_set["Sec-Fetch-Site"] = data.imu_mode === "document" ? "same-origin" : "cross-site";
@@ -18612,6 +18613,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	common_functions["get_ldjsons"] = function(resptext) {
 		var ldjsons = [];
 		var matches = match_all(resptext, /<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+		if (!matches)
+			return [];
 		for (var _i = 0, matches_3 = matches; _i < matches_3.length; _i++) {
 			var match = matches_3[_i];
 			var json = null;
@@ -18621,9 +18624,26 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				console_error(e);
 				continue;
 			}
+			if (json.mainEntity) {
+				for (var key in json.mainEntity) {
+					if (!(key in json))
+						json[key] = json.mainEntity[key];
+				}
+			}
 			ldjsons.push(json);
 		}
 		return ldjsons;
+	};
+	common_functions["get_full_ldjson"] = function(resptext) {
+		var result = {};
+		var ldjsons = common_functions["get_ldjsons"](resptext);
+		for (var _i = 0, ldjsons_1 = ldjsons; _i < ldjsons_1.length; _i++) {
+			var ldjson = ldjsons_1[_i];
+			for (var key in ldjson) {
+				result[key] = ldjson[key];
+			}
+		}
+		return result;
 	};
 	common_functions["fill_ldjson"] = function(urls, resp, options) {
 		if (!options)
@@ -18649,9 +18669,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (typeof options.ldjson === "string") {
 			ldjsontxt = options.ldjson;
 		} else {
-			var ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
-			if (ldjsonmatch)
-				ldjsontxt = ldjsonmatch[1];
+			if (options.ldjson) {
+				ldjson = common_functions["get_full_ldjson"](resp.responseText);
+			} else {
+				var ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+				if (ldjsonmatch)
+					ldjsontxt = ldjsonmatch[1];
+			}
 		}
 		if (ldjsontxt && options.ldjson) {
 			try {
@@ -18674,11 +18698,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (!ogtitle)
 			ogtitle = ldjson.name;
 		if (!ogtitle)
+			ogtitle = ldjson.caption; // cosmos.so
+		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "og:title");
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "twitter:title");
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "title");
+		if (!ogtitle)
+			ogtitle = ldjson.description;
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "og:description");
 		if (!ogtitle)
@@ -41836,7 +41864,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					return {
 						url: "https://www.turboimagehost.com/p/" + id,
 						headers: {
-							"Sec-Fetch_Dest": "document",
+							"Sec-Fetch-Dest": "document",
 							"Sec-Fetch-Mode": "navigate",
 							"Sec-Fetch-Site": "none"
 						},
@@ -52957,10 +52985,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							url: data.urls.thumbnail,
 							private: true
 						});
+					var caption = tags.join(" ");
+					if (data.description)
+						caption = data.description + " " + caption;
 					return cb(fillobj_urls(urls, {
 						extra: {
 							page: data._pagelink,
-							caption: tags.join(" ")
+							author_username: data.userName,
+							created_date: data.createDate * 1000,
+							caption: caption
 						}
 					}));
 				});
@@ -74771,8 +74804,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				query_for_id: "https://" + domain + "/video/${id}",
 				process: function(done, resp, cache_key) {
 					var ldjsons = common_functions["get_ldjsons"](resp.responseText);
-					for (var _i = 0, ldjsons_1 = ldjsons; _i < ldjsons_1.length; _i++) {
-						var json_15 = ldjsons_1[_i];
+					for (var _i = 0, ldjsons_2 = ldjsons; _i < ldjsons_2.length; _i++) {
+						var json_15 = ldjsons_2[_i];
 						if (!json_15.contentUrl)
 							continue;
 						var urls_21 = [];
@@ -75859,6 +75892,40 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nowww === "mudae.net") return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
 		if (domain_nowww === "qvoice.co.uk") return src.replace(/(\/perch\/+resources\/+[^/.]+)-w[0-9]+h[0-9]+\./, "$1.");
 		if (domain_nowww === "theseikoguy.com") return src.replace(/(\/media\/+)thumbs\/+[0-9]+\/+([^?#]*?\.[a-zA-Z]+)(?:\.webp)?(?:[?#].*)?$/, "$1$2");
+		if (domain_nowww === "cosmos.so") {
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+e\/+([0-9]+)(?:[?#].*)?$/,
+				query_for_id: "https://" + domain + "/e/${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key) {
+					var ldjson = common_functions["get_full_ldjson"](resp.responseText);
+					var caption = ldjson.caption;
+					if (caption)
+						caption = caption.replace(/<\/?[a-z]+>/g, ""); // <n>...</n>
+					return done(common_functions["fill_ldjson"]([], resp, {
+						caption: caption
+					}), 60 * 60);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (host_domain_nowww === "cosmos.so" && options.element) {
+			var parent_17 = common_functions["get_parent_el_matching"](options.element, function(x) { return x.tagName === "DIV" && x.hasAttribute("data-elt-id"); });
+			if (parent_17) {
+				return {
+					url: "https://" + host_domain + "/e/" + parent_17.getAttribute("data-elt-id"),
+					is_pagelink: true
+				};
+			}
+		}
+		if (domain_nowww === "tbs.co.jp") {
+			if (/:\/\/[^/]+\/+(?:um\/+)?img\/+cover\.[a-z]+(?:[?#].*)?$/.test(src))
+				return {
+					url: src,
+					bad: "mask"
+				};
+		}
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
@@ -76474,12 +76541,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				return newsrc;
 		}
 		if (!src && options.element && (options.element.tagName === "SOURCE" || options.element.tagName === "VIDEO")) {
-			var parent_17 = options.element.parentElement;
-			if (parent_17 && (parent_17.tagName === "DIV" || parent_17.tagName === "VIDEO-JS")) {
-				if (parent_17.classList.contains("video-js")) {
-					if (typeof parent_17.player === "object" && parent_17.player &&
-						typeof parent_17.player.options_ === "object" && parent_17.player.options_) {
-						var vjs = parent_17.player;
+			var parent_18 = options.element.parentElement;
+			if (parent_18 && (parent_18.tagName === "DIV" || parent_18.tagName === "VIDEO-JS")) {
+				if (parent_18.classList.contains("video-js")) {
+					if (typeof parent_18.player === "object" && parent_18.player &&
+						typeof parent_18.player.options_ === "object" && parent_18.player.options_) {
+						var vjs = parent_18.player;
 						var vjsopts = vjs.options_;
 						var sources = [];
 						if (is_array(vjsopts.sources)) {
@@ -77828,9 +77895,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				element_ok: function(el) {
 					if (el.tagName.toUpperCase() === "BUTTON" && (el.classList.contains("gallery-inline__next-overlay") ||
 						el.classList.contains("gallery-inline__prev-overlay"))) {
-						var parent_18 = el.parentElement;
-						if (parent_18.classList.contains("gallery-inline__container")) {
-							var slides = parent_18.querySelector(".gallery-inline__slides");
+						var parent_19 = el.parentElement;
+						if (parent_19.classList.contains("gallery-inline__container")) {
+							var slides = parent_19.querySelector(".gallery-inline__slides");
 							return {
 								el: slides,
 								search: true
@@ -77960,10 +78027,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (el.tagName === "SOURCE")
 						el = el.parentElement;
 					if (el.tagName === "VIDEO" && el.parentElement) {
-						var parent_19 = el.parentElement;
-						if (parent_19.tagName === "DIV" && parent_19.classList.contains("Player-Video"))
-							parent_19 = parent_19.parentElement;
-						var img = parent_19.querySelector("IMG");
+						var parent_20 = el.parentElement;
+						if (parent_20.tagName === "DIV" && parent_20.classList.contains("Player-Video"))
+							parent_20 = parent_20.parentElement;
+						var img = parent_20.querySelector("IMG");
 						if (img)
 							return get_next_in_gallery(img, nextprev);
 					}
@@ -78026,9 +78093,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					// pop up the video instead of the poster
 					// FIXME: should this be generic for video.js?
 					if (el.tagName === "DIV" && el.classList.contains("vjs-poster")) {
-						var parent_20 = el.parentElement;
-						if (parent_20) {
-							var videos = parent_20.querySelectorAll("video");
+						var parent_21 = el.parentElement;
+						if (parent_21) {
+							var videos = parent_21.querySelectorAll("video");
 							if (videos.length === 1)
 								return videos[0];
 						}
@@ -78080,6 +78147,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						if (videoel)
 							return videoel;
 					}
+				}
+			};
+		}
+		if (host_domain_nowww === "cosmos.so") {
+			// thanks to anonymous for reporting:
+			return {
+				element_ok: function(el) {
+					if (!el.parentElement)
+						return;
+					// for blurred images
+					if (el.parentElement.tagName === "DIV" && el.parentElement.hasAttribute("data-elt-id"))
+						return true;
 				}
 			};
 		}
