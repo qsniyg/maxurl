@@ -2535,7 +2535,8 @@ var $$IMU_EXPORT$$;
 
 				if (data.imu_mode === "document" || data.imu_mode === "iframe") {
 					//headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9";
-					headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8";
+					//headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8";
+					headers_to_set["accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8";
 					headers_to_set["Sec-Fetch-Dest"] = data.imu_mode === "document" ? "document" : "iframe";
 					headers_to_set["Sec-Fetch-Mode"] = "navigate";
 					headers_to_set["Sec-Fetch-Site"] = data.imu_mode === "document" ? "same-origin" : "cross-site";
@@ -28328,6 +28329,9 @@ var $$IMU_EXPORT$$;
 		let ldjsons = [];
 
 		let matches = match_all(resptext, /<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+		if (!matches)
+			return [];
+
 		for (let match of matches) {
 			let json = null;
 			try {
@@ -28337,11 +28341,30 @@ var $$IMU_EXPORT$$;
 				continue;
 			}
 
+			if (json.mainEntity) {
+				for (let key in json.mainEntity) {
+					if (!(key in json))
+						json[key] = json.mainEntity[key];
+				}
+			}
+
 			ldjsons.push(json);
 		}
 
 		return ldjsons;
 	};
+
+	common_functions["get_full_ldjson"] = function(resptext):Record<string, any> {
+		const result = {};
+		const ldjsons = common_functions["get_ldjsons"](resptext);
+		for (const ldjson of ldjsons) {
+			for (const key in ldjson) {
+				result[key] = ldjson[key];
+			}
+		}
+
+		return result;
+	}
 
 	common_functions["fill_ldjson"] = function(urls:BigImageInfoObject, resp, options):BigImageInfoMObject|null {
 		if (!options) options = {};
@@ -28365,9 +28388,13 @@ var $$IMU_EXPORT$$;
 		if (typeof options.ldjson === "string") {
 			ldjsontxt = options.ldjson;
 		} else {
-			let ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
-			if (ldjsonmatch)
-				ldjsontxt = ldjsonmatch[1];
+			if (options.ldjson) {
+				ldjson = common_functions["get_full_ldjson"](resp.responseText);
+			} else {
+				let ldjsonmatch = resp.responseText.match(/<script[^>]* type="application\/ld\+json"[^>]*>\s*([\s\S]*?)\s*<\/script>/i);
+				if (ldjsonmatch)
+					ldjsontxt = ldjsonmatch[1];
+			}
 		}
 
 		if (ldjsontxt && options.ldjson) {
@@ -28394,11 +28421,15 @@ var $$IMU_EXPORT$$;
 		if (!ogtitle)
 			ogtitle = ldjson.name;
 		if (!ogtitle)
+			ogtitle = ldjson.caption; // cosmos.so
+		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "og:title");
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "twitter:title");
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "title");
+		if (!ogtitle)
+			ogtitle = ldjson.description;
 		if (!ogtitle)
 			ogtitle = get_meta(resp.responseText, "og:description");
 		if (!ogtitle)
@@ -74720,7 +74751,7 @@ var $$IMU_EXPORT$$;
 					return {
 						url: "https://www.turboimagehost.com/p/" + id,
 						headers: {
-							"Sec-Fetch_Dest": "document",
+							"Sec-Fetch-Dest": "document",
 							"Sec-Fetch-Mode": "navigate",
 							"Sec-Fetch-Site": "none"
 						},
@@ -100266,10 +100297,16 @@ var $$IMU_EXPORT$$;
 							private: true
 						});
 
+					let caption = tags.join(" ");
+					if (data.description)
+						caption = data.description + " " + caption;
+
 					return cb(fillobj_urls(urls, {
 						extra: {
 							page: data._pagelink,
-							caption: tags.join(" ")
+							author_username: data.userName,
+							created_date: data.createDate * 1000,
+							caption
 						}
 					}));
 				})
@@ -138530,6 +138567,47 @@ var $$IMU_EXPORT$$;
 			return src.replace(/(\/media\/+)thumbs\/+[0-9]+\/+([^?#]*?\.[a-zA-Z]+)(?:\.webp)?(?:[?#].*)?$/, "$1$2");
 		}
 
+		if (domain_nowww === "cosmos.so") {
+			// thanks to anonymous for reporting:
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+e\/+([0-9]+)(?:[?#].*)?$/,
+				query_for_id: "https://" + domain + "/e/${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key) {
+					let ldjson = common_functions["get_full_ldjson"](resp.responseText);
+					let caption = ldjson.caption;
+					if (caption)
+						caption = caption.replace(/<\/?[a-z]+>/g, ""); // <n>...</n>
+
+					return done(common_functions["fill_ldjson"]([], resp, {
+						caption
+					}), 60*60);
+				}
+			});
+			if (newsrc) return newsrc;
+		}
+
+		if (host_domain_nowww === "cosmos.so" && options.element) {
+			let parent = common_functions["get_parent_el_matching"](options.element, x => x.tagName === "DIV" && x.hasAttribute("data-elt-id"));
+			if (parent) {
+				return {
+					url: "https://" + host_domain + "/e/" + parent.getAttribute("data-elt-id"),
+					is_pagelink: true
+				};
+			}
+		}
+
+		if (domain_nowww === "tbs.co.jp") {
+			// thanks to KyuJuEX099 on discord for reporting:
+			// https://www.tbs.co.jp/um/img/cover.png
+			// https://www.tbs.co.jp/img/cover.gif
+			if (/:\/\/[^/]+\/+(?:um\/+)?img\/+cover\.[a-z]+(?:[?#].*)?$/.test(src))
+				return {
+					url: src,
+					bad: "mask"
+				};
+		}
+
 
 
 
@@ -142243,6 +142321,20 @@ var $$IMU_EXPORT$$;
 					}
 				}
 			};
+		}
+
+		if (host_domain_nowww === "cosmos.so") {
+			// thanks to anonymous for reporting:
+			return {
+				element_ok: function(el) {
+					if (!el.parentElement)
+						return;
+
+					// for blurred images
+					if (el.parentElement.tagName === "DIV" && el.parentElement.hasAttribute("data-elt-id"))
+						return true;
+				}
+			}
 		}
 
 		return null;
