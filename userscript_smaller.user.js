@@ -37905,32 +37905,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (newsrc !== src)
 				return add_extensions(newsrc);
 		}
-		if (domain_nowww === "ibb.co") {
-			newsrc = website_query({
-				website_regex: /^[a-z]+:\/\/[^/]+\/+([a-zA-Z0-9]+)(?:[?#].*)?$/,
-				query_for_id: "https://ibb.co/${id}",
-				process: function(done, resp, cache_key) {
-					var match = resp.responseText.match(/CHV\.obj\.image_viewer\.image\s*=\s*{.*?[^a-zA-Z0-9_]["']?url["']?:["'](.*?)["']/);
-					if (!match) {
-						console_error(cache_key, "Unable to find match for", resp);
-						return done(null, false);
-					}
-					var url = JSON_parse('"' + match[1] + '"');
-					var obj = {
-						url: url,
-						extra: {
-							page: urljoin(resp.finalUrl + "/", url.replace(/.*\/([^/.]*).*?$/, "$1"), true)
-						}
-					};
-					var title = get_meta(resp.responseText, "og:title");
-					if (title)
-						obj.extra.caption = title;
-					return done(obj, 6 * 60 * 60);
-				}
-			});
-			if (newsrc)
-				return newsrc;
-		}
 		if (domain === "i.ibb.co" ||
 			domain === "image.ibb.co" ||
 			domain === "thumb.ibb.co" ||
@@ -46245,7 +46219,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain === "files.elfann.com") return src.replace(/\/imagine\/+pictures_[0-9]+(?:_[0-9]+)?\/+/, "/pictures/");
 		if (domain === "cdn.axar.az") return src.replace(/(:\/\/[^/]*\/[0-9]{4}\/+[0-9]{2}\/+[0-9]{2}\/+)[0-9]+\/+([^/]*)(?:[?#].*)?$/, "$1$2");
-		if (domain === "media.milovana.com") return src.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_[a-z]+\/+/, "$1tb_l/");
+		if (domain === "media.milovana.com") {
+			return src
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_xl\/+/, "$1")
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_l\/+/, "$1tb_xl/")
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_[sm]\/+/, "$1tb_l/");
+		}
 		if (domain === "uploads.spiritfanfiction.com") return src.replace(/\/fanfics\/+thumbs\/+/, "/fanfics/historias/");
 		if (domain_nosub === "homepornbay.com") return src.replace(/(\/[0-9]+\/+[0-9]+\/+[0-9]+\/+[0-9]+)st?(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "cdn.funpic.us") return src.replace(/(-[0-9]+)-[a-z]+(\.[^/.]*)(?:[?#].*)?$/, "$1$2");
@@ -60415,6 +60394,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			domain_nowww === "mixdrop.my" ||
 			domain_nowww === "mixdrop.cv" ||
 			domain_nowww === "mixdrop.top" ||
+			domain_nowww === "mxdrop.click" ||
 			domain_nowww === "mxdrop.to") {
 			var query_domain = domain;
 			if (domain_nowww === "mxdrop.to")
@@ -60432,6 +60412,15 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!unpacked) {
 						console_error(cache_key, "Unable to unpack", match[0], "in", resp);
 						return done(null, false);
+					}
+					var baseobj = {
+						extra: {
+							page: resp.finalUrl
+						}
+					};
+					var title_match = resp.responseText.match(/<b title="([^"]+)">/);
+					if (title_match) {
+						baseobj.extra.caption = decode_entities(title_match[1]);
 					}
 					var urls = [];
 					match = unpacked.match(/MDCore\.wurl=("[^"]+");/);
@@ -60453,7 +60442,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						console_error(cache_key, "Unable to find urls in", unpacked, "from", resp);
 						return done(null, false);
 					}
-					return done(urls, 60 * 60);
+					return done(fillobj_urls(urls, baseobj), 60 * 60);
 				}
 			});
 			if (newsrc)
@@ -75889,7 +75878,13 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nosub === "bahamut.com.tw" && /^avatar[0-9]*\./.test(domain)) {
 			return src.replace(/(\/avataruserpic\/.*)_s\./, "$1.");
 		}
-		if (domain_nowww === "mudae.net") return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
+		if (domain_nowww === "mudae.net") {
+			return src
+				.replace(/(:\/\/[^/]+\/+(?:covers|(?:[^/]+\/+)?uploads|(?:tag)?logos|pictags|customs|sitenews)\/+)(?:thumbnails\/+)?((?:(?:event)?[0-9]+\/+)?[^/?#]+)(?:[?#].*)?$/, "$1$2?og")
+				.replace(/(\/headers\/+(?:[0-9]+\/+)?[^/_]+)\./, "$1_large.")
+				.replace(/(\/headers\/+(?:[0-9]+\/+)?[^/_]+)_small\./, "$1.")
+				.replace(/\/img-opt\/+[^/]+\/+(.*\.[a-z]+)\.webp(?:[?$].*)?$/, "/$1");
+		}
 		if (domain_nowww === "qvoice.co.uk") return src.replace(/(\/perch\/+resources\/+[^/.]+)-w[0-9]+h[0-9]+\./, "$1.");
 		if (domain_nowww === "theseikoguy.com") return src.replace(/(\/media\/+)thumbs\/+[0-9]+\/+([^?#]*?\.[a-zA-Z]+)(?:\.webp)?(?:[?#].*)?$/, "$1$2");
 		if (domain_nowww === "cosmos.so") {
