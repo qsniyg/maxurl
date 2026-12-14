@@ -66814,7 +66814,8 @@ var $$IMU_EXPORT$$;
 			//return src.replace(/:\/\/[^/]*\/([0-9a-zA-Z]+\/[^/]*_id[0-9]{5,}[_.])/, "://image.ibb.co/$1");
 		}
 
-		if (domain_nowww === "ibb.co") {
+		// this triggers ibb
+		if (false&&domain_nowww === "ibb.co") {
 			newsrc = website_query({
 				website_regex: /^[a-z]+:\/\/[^/]+\/+([a-zA-Z0-9]+)(?:[?#].*)?$/,
 				query_for_id: "https://ibb.co/${id}",
@@ -84460,7 +84461,12 @@ var $$IMU_EXPORT$$;
 			//   https://media.milovana.com/timg/tb_l/5abeefba7314b21c56892cbf67ad390d260ab457.jpg
 			// https://media.milovana.com/timg/44608/31403/tb_s/1424205836-selena-gomez-v-magazine-zoom.jpg
 			//   https://media.milovana.com/timg/44608/31403/tb_l/1424205836-selena-gomez-v-magazine-zoom.jpg
-			return src.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_[a-z]+\/+/, "$1tb_l/");
+			// https://media.milovana.com/timg/tb_l/80d1b7e537a6a4a7578f16a5aa2396cd155be9e8.jpg -- 1080x720
+			//   https://media.milovana.com/timg/80d1b7e537a6a4a7578f16a5aa2396cd155be9e8.jpg -- 6000x4000
+			return src
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_xl\/+/, "$1")
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_l\/+/, "$1tb_xl/")
+				.replace(/(\/timg\/+(?:[0-9]+\/+[0-9]+\/+)?)tb_[sm]\/+/, "$1tb_l/");
 		}
 
 		if (domain === "uploads.spiritfanfiction.com") {
@@ -111927,6 +111933,7 @@ var $$IMU_EXPORT$$;
 			domain_nowww === "mixdrop.my" ||
 			domain_nowww === "mixdrop.cv" ||
 			domain_nowww === "mixdrop.top" ||
+			domain_nowww === "mxdrop.click" ||
 			domain_nowww === "mxdrop.to") {
 			let query_domain = domain;
 			if (domain_nowww === "mxdrop.to")
@@ -111946,6 +111953,18 @@ var $$IMU_EXPORT$$;
 					if (!unpacked) {
 						console_error(cache_key, "Unable to unpack", match[0], "in", resp);
 						return done(null, false);
+					}
+
+					let baseobj = {
+						extra: {
+							page: resp.finalUrl
+						}
+					};
+
+					// FIXME: only works for /f/
+					let title_match = resp.responseText.match(/<b title="([^"]+)">/);
+					if (title_match) {
+						baseobj.extra.caption = decode_entities(title_match[1]);
 					}
 
 					var urls = [];
@@ -111972,7 +111991,7 @@ var $$IMU_EXPORT$$;
 						return done(null, false);
 					}
 
-					return done(urls, 60*60);
+					return done(fillobj_urls(urls, baseobj), 60*60);
 				}
 			});
 			if (newsrc) return newsrc;
@@ -138550,7 +138569,33 @@ var $$IMU_EXPORT$$;
 			// https://mudae.net/uploads/thumbnails/7762218/xv3Y1-d~oKHk3YL.png
 			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png -- 225x350, 140KB
 			//   https://mudae.net/uploads/7762218/xv3Y1-d~oKHk3YL.png?og -- 225x350, 182KB
-			return src.replace(/(\/(?:covers|uploads)\/+)(?:thumbnails\/+)?([0-9]+\/+[^/?#]+)(?:[?#].*)?$/, "$1$2?og");
+			// https://mudae.net/taglogos/7448631/IZhDJ27~5tB9fWZ.png
+			//   https://mudae.net/taglogos/7448631/IZhDJ27~5tB9fWZ.png?og
+			// https://mudae.net/suggests/uploads/7762218/xv3Y1-d~oKHk3YL.png
+			//   https://mudae.net/suggests/uploads/7762218/xv3Y1-d~oKHk3YL.png?og
+			// https://mudae.net/logos/1532993/D7y0vck~m21H8w0.png?sm
+			//   https://mudae.net/logos/1532993/D7y0vck~m21H8w0.png?og
+			// https://mudae.net/uploads/event1384755/ZBWHARf~P6BBIMqsy.png?sm
+			//   https://mudae.net/uploads/event1384755/ZBWHARf~P6BBIMqsy.png?og
+			// https://mudae.net/pictags/3260979/3Djbus4~cg1dEzRx6.png?sm
+			//   https://mudae.net/pictags/3260979/3Djbus4~cg1dEzRx6.png?og
+			// https://mudae.net/customs/435763044120002561/tpakPR7~dd6fadf11fed.png?sm
+			//   https://mudae.net/customs/435763044120002561/tpakPR7~dd6fadf11fed.png?og
+			// https://mudae.net/sitenews/xiBhn62S5nDg.webp?sm
+			// https://mudae.net/avatars/AjsLeT2YSu2h.png?sm
+			return src
+				.replace(/(:\/\/[^/]+\/+(?:covers|(?:[^/]+\/+)?uploads|(?:tag)?logos|pictags|customs|sitenews)\/+)(?:thumbnails\/+)?((?:(?:event)?[0-9]+\/+)?[^/?#]+)(?:[?#].*)?$/, "$1$2?og")
+				// https://mudae.net/headers/1532993/w3atYtbLb.webp
+				//   https://mudae.net/headers/1532993/w3atYtbLb_large.webp
+				.replace(/(\/headers\/+(?:[0-9]+\/+)?[^/_]+)\./, "$1_large.")
+				// https://mudae.net/headers/inA8H1o15aPR_small.webp
+				//   https://mudae.net/headers/inA8H1o15aPR.webp
+				// https://mudae.net/headers/1532993/w3atYtbLb_small.webp
+				//   https://mudae.net/headers/1532993/w3atYtbLb.webp
+				.replace(/(\/headers\/+(?:[0-9]+\/+)?[^/_]+)_small\./, "$1.")
+				// https://mudae.net/img-opt/thumb/covers/5373202/_AZ1eZT~kkHAR0VYV.png.webp
+				//   https://mudae.net/covers/5373202/_AZ1eZT~kkHAR0VYV.png?og
+				.replace(/\/img-opt\/+[^/]+\/+(.*\.[a-z]+)\.webp(?:[?$].*)?$/, "/$1");
 		}
 
 		if (domain_nowww === "qvoice.co.uk") {
