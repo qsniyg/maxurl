@@ -16,12 +16,14 @@ const child_process = require("child_process");
 
 var do_watch = true;
 var do_rulesjs = true;
+var do_userscript_user_js = true;
 
 for (var i = 3; i < process.argv.length; i++) {
 	var arg = process.argv[i];
 
 	if (arg === "nowatch") do_watch = false;
 	else if (arg === "norules") do_rulesjs = false;
+	else if (arg === "nouserscriptuserjs") do_userscript_user_js = false;
 }
 
 var get_multidomain = function(name, userscript) {
@@ -107,6 +109,37 @@ var fill_current_version = function(script) {
 
 	script = script.replace(cvregex, "$1\"" + v + "\"$2");
 	return script;
+}
+
+function build_nocomment_userscript_ts() {
+	var userscript_ts = fs.readFileSync("src_full/userscript.ts").toString();
+	var lines = userscript_ts.split("\n");
+
+	var newlines = [];
+	var allowed_patterns = [
+		/^https?:\/\/(?:(?:www|gist)\.)?github\.com\//,
+		/^https?:\/\/raw\.githubusercontent\.com\//,
+		/^https?:\/\/(?:www\.)?stackoverflow\.com\/+a\/+[0-9]+/
+	];
+	for (const line of lines) {
+		let match = line.match(/^\s*\/\/\s*(https?:\/\/.*)/);
+		if (match) {
+			let ok = false;
+			for (let pattern of allowed_patterns) {
+				if (pattern.test(match[1])) {
+					ok = true;
+					break;
+				}
+			}
+
+			if (!ok)
+				continue;
+		}
+
+		newlines.push(line);
+	}
+
+	fs.writeFileSync("src/userscript.ts", newlines.join("\n"));
 }
 
 function build_userscript_user_js(tsout) {
@@ -315,7 +348,13 @@ function update() {
 	console.log("Done");
 }
 
-update();
+let src_full_path = "src_full/userscript.ts";
+let src_full_exists = fs.existsSync(src_full_path);
+
+if (src_full_exists)
+	build_nocomment_userscript_ts();
+if (do_userscript_user_js)
+	update();
 console.log("");
 
 if (!do_watch) {
@@ -324,3 +363,7 @@ if (!do_watch) {
 
 console.log("Watching");
 fs.watchFile("build/tsout.js", update);
+
+if (src_full_exists) {
+	fs.watchFile("src_full/userscript.ts", build_nocomment_userscript_ts);
+}

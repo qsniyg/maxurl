@@ -3,6 +3,7 @@
 node_modules
 *~
 site/
+src_full/
 #extension.xpi
 extension_source.zip
 *.pem
@@ -12,3 +13,4 @@ maxurl.zip
 *.sig
 build/tsout.js
 standalone_config.json
+
