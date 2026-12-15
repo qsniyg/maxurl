@@ -82559,7 +82559,18 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain_nowww === "fappenist.com") {
 			// https://www.fappenist.com/Uploads/Media/Jan19/Tue29/469/m_131d389c.jpg
 			//   https://www.fappenist.com/Uploads/Media/Jan19/Tue29/469/131d389c.jpg
-			return src.replace(/(\/Uploads\/+Media\/+[^/]*\/+[^/]*\/+[0-9]+\/+)[a-z]_([0-9a-f]+\.[^/.]*)(?:[?#].*)?$/, "$1$2");
+			if (/\/Media\/+[A-Z][a-z]+[0-9]+\/+[A-Z][a-z]+[0-9]+\/+[0-9]+\//.test(src)) {
+				newsrc = src.replace(/\/[a-z]_([0-9a-f]+\.[^/.?#]+)(?:[?#].*)?$/, "/$1");
+				if (newsrc !== src)
+					return newsrc;
+				newsrc = src.replace(/\.[a-zA-Z]+(?:[?#].*)?$/, ".m4v");
+				if (newsrc !== src) {
+					return {
+						url: newsrc,
+						video: true
+					};
+				}
+			}
 		}
 		if (domain_nowww === "hitek.fr") {
 			// https://hitek.fr/img/products/electronic-arts/electronic-arts-mirrors-edge/photos/w_thu-jun-9-12-33-16-utc-2b0200-2016.jpg
@@ -124811,6 +124822,54 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					url: src,
 					bad: "mask"
 				};
+		}
+		if (domain_nowww === "tezfiles.com") {
+			// thanks to anonymous for reporting:
+			var query_tezfiles_1 = function(fid, cb) {
+				api_query("tezfiles:" + fid, {
+					url: "https://api.tezfiles.com/v1/files/" + fid + "?referer=",
+					headers: {
+						Accept: "application/json, text/plain, */*",
+						Origin: "https://tezfiles.com",
+						Referer: "https://tezfiles.com/",
+						"Sec-Fetch-Dest": "empty",
+						"Sec-Fetch-Mode": "cors",
+						"Sec-Fetch-Site": "same-site"
+					},
+					json: true,
+					imu_mode: "xhr"
+				}, cb, function(done, resp, cache_key) {
+					var baseobj = {
+						extra: {
+							page: "https://tezfiles.com/file/" + fid
+						}
+					};
+					if (resp.name) {
+						baseobj.extra.caption = resp.name;
+						baseobj.filename = resp.name;
+					}
+					var urls = [];
+					if (resp.videoPreview) {
+						urls.push({
+							url: resp.videoPreview.video,
+							video: true
+						});
+					}
+					if (resp.covers) {
+						if (resp.covers.original)
+							urls.push(resp.covers.original);
+					}
+					return done(fillobj_urls(urls, baseobj), 60 * 60);
+				});
+			};
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+file\/+([0-9a-f]+)(?:[?#].*)?$/,
+				run: function(cb, match) {
+					query_tezfiles_1(match[1], cb);
+				}
+			});
+			if (newsrc)
+				return newsrc;
 		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
