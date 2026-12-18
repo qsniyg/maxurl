@@ -527,10 +527,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	var base64_decode_urlsafe = function(s) {
 		return base64_decode_base(s, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
 	};
-	var base64_decode, base64_encode, is_array, array_indexof, string_indexof, 
-	// https://www.bing.com/ overrides Blob
-	// https://www.dpreview.com/ overrides URL
-	native_blob, native_URL, new_blob, our_EventTarget, our_addEventListener, our_removeEventListener, string_fromcharcode, string_charat, array_reduce, array_reduce_prototype, set_timeout, clear_timeout, set_interval, clear_interval, document_createElement;
+	var base64_decode, base64_encode, is_array, array_indexof, string_indexof, native_blob, native_URL, new_blob, our_EventTarget, our_addEventListener, our_removeEventListener, string_fromcharcode, string_charat, array_reduce, array_reduce_prototype, set_timeout, clear_timeout, set_interval, clear_interval, document_createElement;
 	if (is_node) {
 		base64_decode = function(a) {
 			return Buffer.from(a, 'base64').toString('binary');
@@ -763,7 +760,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		get_compat_base64();
 		var get_compat_array_indexof = function() {
-			// https://www.mycomicshop.com/search?minyr=1938&maxyr=1955&TID=29170235
 			// this site replaces Array.indexOf
 			// cache Array.prototype.indexOf in case it changes while the script is executing
 			var array_prototype_indexof = Array.prototype.indexOf;
@@ -2314,7 +2310,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		return filename;
 	};
 	var is_same_origin = function(url1, url2) {
-		// https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
 		// FIXME: this returns failure for http://site.com:80/ and http://site.com/
 		var norm = function(url) { return url.replace(/^([a-z]+:\/\/[^/]+\/+).*/, "$1"); };
 		return norm(url1) === norm(url2);
@@ -2323,7 +2318,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		headers = deepcopy(headers);
 		if (settings.disable_webp_autoconvert && headerobj_get(headers, "Accept") === void 0) {
 			// squarespace requires */*;q=0.8 instead of */*
-			// https://images.squarespace-cdn.com/content/v1/63beb1552f2a41471a264ee4/324d8a8c-510e-43e1-9646-d09969f9519b/Copy+of+92130_STA_Polyster_009_23.jpeg?format=original
 			headerobj_set(headers, "Accept", "*/*;q=0.8");
 		}
 		if (headerobj_get(headers, "Accept")) {
@@ -12639,9 +12633,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	var norm_url = function(url) {
 		return url
-			// https://www.test.com?test -> https://www.test.com/?test
 			.replace(/^([a-z]+:\/\/[^/]+)(\?.*)/, "$1/$2")
-			// https://www.test.com./ -> https://www.test.com/
 			.replace(/^([a-z]+:\/\/[^/]+\.[^/]+)\.([?#/].*)?$/, "$1$2");
 	};
 	var get_base = function(document, url) {
@@ -12976,7 +12968,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		n = n + '';
 		return n.length >= width ? n : new Array(width - n.length + 1).join(z) + n;
 	};
-	// https://www.w3resource.com/javascript-exercises/javascript-string-exercise-28.php
 	function hex_to_ascii(str1) {
 		var hex = str1.toString();
 		var str = '';
@@ -13384,7 +13375,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	}
 	// bug in chrome, see
 	// https://github.com/qsniyg/maxurl/issues/7
-	// https://our.umbraco.org/forum/using-umbraco-and-getting-started/91715-js-error-when-aligning-content-left-center-right-justify-in-richtext-editor
 	if (is_node || true) {
 		fullurl = function(url, x) {
 			return urljoin(url, x, true);
@@ -13814,7 +13804,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 	};
 	var add_scripttag_function = function(body) {
-		// https://violentmonkey.github.io/posts/inject-scripts-with-blob-urls/
 		if (false) {
 			var script = document.createElement("script");
 			script.textContent = body;
@@ -14681,7 +14670,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	common_functions["imgur_api_fetch_album_media"] = function(do_request, api_cache, type, id, cb) {
 		// another option: https://api.imgur.com/3/image/id?client_id=...
-		//                 https://api.imgur.com/3/album/id?client_id=...
 		// works for logged in accounts, does it work for anonymous accounts too? is there a reason to use this instead?
 		if (type === "album")
 			type = "albums";
@@ -14859,9 +14847,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	common_functions["wix_image_info"] = function(url) {
 		var obj = {};
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/06653b48-43c3-403f-9d72-c1c5519db560/ddl6lkp-cde05779-5a0a-47d8-8d43-f31a063fd30e.jpg/v1/fill/w_623,h_350,q_100/into_the_light_by_pajunen_ddl6lkp-350t.jpg
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/faa48d2d-12c2-43d1-bf23-b5e99857825b/ddo0eau-c742e0f9-07f9-4a22-8d47-933e9fd3fb2b.png/v1/crop/w_244,h_350,x_0,y_0,scl_0.066812705366922,q_70,strp/railway_road_to_the_stars_by_ellysiumn_ddo0eau-350t.jpg
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/intermediary/f/e04c7e93-4504-4dbe-91f9-fd353fc145f2/dcx503r-30c02b72-c26d-4732-9c9f-14fcbc633aaa.jpg
 		var match = url.match(/^[a-z]+:\/\/[^/]+\/+(?:intermediary\/+)?([if])\/+[-0-9a-f]{20,}\/+[^/?]+([?#].*)?$/);
 		if (match) {
 			if (match[3] && match[3][0] === "?") {
@@ -14909,7 +14894,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return null;
 		// needed to avoid constant reloading between /intermediary/ and /f/.*?token
 		// thanks to Wisedrow on discord for reporting
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/intermediary/f/4ac770c0-c37b-43a0-866f-2a2707ea61c7/d854mkr-cf30cc53-6b99-4651-916d-1703c943255c.jpg
 		if (info1.original && info2.original) {
 			if (info2.has_token) {
 				return url1;
@@ -14947,9 +14931,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return newsrc;
 		}
 		// thanks to MrSeyker on github: https://github.com/qsniyg/maxurl/issues/616#issuecomment-762570739
-		// https://www.deviantart.com/hugotendaz/art/Rosetta-The-Best-Buns-Cartoony-PinUp-Comm-729023803
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a776a3e5-3e6f-4f61-89b7-1724ab9c2567/dc21id7-2610a389-46ea-4388-83ec-e144cfa0b73c.jpg?token=... -- 71kb
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/intermediary/f/a776a3e5-3e6f-4f61-89b7-1724ab9c2567/dc21id7-2610a389-46ea-4388-83ec-e144cfa0b73c.jpg -- 43kb, visible artifacting
 		if (!/^[a-z]+:\/\/[^/]+\/+f\/+[-0-9a-f]{36}\/+[a-z0-9]{5,}-[-0-9a-f]{36}\.[^/.?#]+\?token=[^&]+(?:#.*)?$/.test(src)) {
 			newsrc = src.replace(/(:\/\/[^/]*\/)(f\/+[-0-9a-f]{36}\/+.*?)[?&]token=.*$/, "$1intermediary/$2");
 			if (newsrc !== src) {
@@ -14977,9 +14958,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	common_functions["deviantart_fullimage"] = function(options, api_cache, src, id, cb) {
 		// animated:
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/db0d85b1-b8b9-4790-bef0-121edb2dce7d/ddabn1h-5342115a-06a6-4f89-9c54-a2843719553a.jpg/v1/fit/w_150,h_150,q_70,strp/spaghetti_high_by_f1x_2_ddabn1h-150.jpg
-		// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/db0d85b1-b8b9-4790-bef0-121edb2dce7d/ddabn1h-5342115a-06a6-4f89-9c54-a2843719553a.jpg -- 1920x1080, but original size says 1280x720 and is animated. however, it doesn't look upscaled either
-		//   https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/db0d85b1-b8b9-4790-bef0-121edb2dce7d/ddabn1h-1d7ac558-1fa8-4943-a3b6-0ad8b06be106.gif
 		common_functions["deviantart_page_from_id"](options.do_request, api_cache, id, function(result) {
 			if (!result) {
 				return cb(null);
@@ -15062,8 +15040,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						for (var i = types.length - 1; i >= 0; i--) {
 							var link = null;
 							var tokenid = 0;
-							// https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/40458dca-4360-4b4b-8aca-ba831f8db36d/ddsdflz-9484b31e-187e-4761-9724-6853698242a7.png/v1/fill/w_712,h_1123,q_100/morning_sun_by_pegaite_ddsdflz-pre.png
-							// https://www.deviantart.com/pegaite/art/Morning-Sun-833716295
 							if ("r" in types[i] && types[i].r < deviation_media.token.length)
 								tokenid = types[i].r;
 							var tokenq = "?token=" + deviation_media.token[tokenid];
@@ -15348,7 +15324,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (newurl !== image_url)
 			return newurl;
 		// thanks to robindz on github for reporting: https://github.com/qsniyg/maxurl/issues/983
-		// https://scontent-bru2-1.cdninstagram.com/v/t51.2885-15/e35/271760634_141729454899363_6673546970842196313_n.webp.jpg
 		newurl = image_url.replace(/.*\/([^/.?#]*)\.[^/]*(?:[?#].*)?$/, "$1");
 		if (newurl === image_url)
 			return null;
@@ -15650,7 +15625,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		var get_www_claim = function(cb) {
 			if (get_localstorage) {
-				// https://www.instagram.com/static/bundles/es6/ConsumerLibCommons.js/...
 				get_localstorage("https://www.instagram.com/", ["www-claim-v2"], function(data) {
 					if (data && data["www-claim-v2"]) {
 						cb(data["www-claim-v2"]);
@@ -15726,7 +15700,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				} catch (e) {
 					console_warn("Unable to find maxTouchPoints");
 				}
-				// https://www.instagram.com/static/bundles/es6/ConsumerLibCommons.js/...
 				var headers = {
 					"Accept": "*/*",
 					"X-ASBD-ID": "359341", // .ASBD_ID, todo: fetch! -- same as of june 28 2022
@@ -15740,7 +15713,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					"X-IG-App-ID": "936619743392459", // instagramWebDesktopFBAppId
 					"X-IG-Max-Touch-Points": maxtouchpoints,
 					"X-Requested-With": "XMLHttpRequest",
-					"Origin": "https://www.instagram.com",
+					"Origin": "https://www.instagram.com", // FIXME: remove?
 					"Referer": "https://www.instagram.com/",
 					"Sec-Fetch-Site": "same-origin",
 					"Sec-Fetch-Mode": "cors",
@@ -16157,8 +16130,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 			var candidates_sorter = function(a, b) {
 				// thanks to robindz on github: https://github.com/qsniyg/maxurl/issues/1000
-				// https://www.instagram.com/p/B7AXLsplw6Y/
-				// https://www.instagram.com/p/B8BFW14Ffwz/
 				if (!a.is_unprocessed || !b.is_unprocessed) {
 					if (a.is_unprocessed)
 						return -1;
@@ -16277,8 +16248,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				if (node.video_url) {
 					// width/height corresponds to the image, not the video
 					// apparently not anymore?
-					// https://www.instagram.com/p/CAIJRpshE0z/ (thanks to fireattack on discord)
-					// https://www.instagram.com/p/CAatETTofMK/ graphql returns 640x640 but states it to be 750x750. app api returns 720x720, but is of a lower quality than 640x640 (thanks to remlap and Regis on discord)
 					//width = 0;
 					//height = 0;
 					// This is a terrible hack, but it works
@@ -16967,7 +16936,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			}
 			// stories
-			// https://www.instagram.com/stories/hollyearl__/2271839116690161119/
 			if (current.tagName === "BODY" && host_url.match(/:\/\/[^/]*\/+stories\/+([^/]*)(?:\/+[0-9]+)?\/*(?:[?#].*)?$/)) {
 				// try to find image instead of video because video ids change for app stories
 				var newel = common_functions["instagram_get_el_for_imageid"](element);
@@ -17264,7 +17232,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 	};
 	common_functions["get_tiktok_from_ttloader"] = function(site, api_cache, do_request, url, cb) {
-		// https://codecanyon.net/item/tiktok-video-downloader-wordpress-plugin/26370715
 		// returns hd (720p)
 		// ttloader.com, onlinetik.com, demo.wppress.net, tiktokdownloader.in, savevideo.ninja
 		// uses older versions (watermarked):
@@ -17392,8 +17359,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		});
 	};
 	common_functions["get_tiktok_from_socialvideodownloader"] = function(site, api_cache, do_request, url, cb) {
-		// https://codecanyon.net/item/social-video-downloader-wordpress-plugin/26563734?s_rank=3
-		// https://demo.wppress.net/social-video-downloader/
 		// hd:
 		// savevideo.ninja (thanks to remlap on discord)
 		var cache_key = site + ":" + url;
@@ -17814,7 +17779,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					do_request({
 						// &ratio=1080p actually lowers the resolution to 480x* (instead of 576x*):
 						// &ratio=default returns the original version (thanks to remlap on discord)
-						// https://www.tiktok.com/@mariamenounos/video/6830547359403937030
 						url: request_url,
 						headers: {
 							Referer: "https://www.tiktok.com/",
@@ -17828,7 +17792,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						onload: function(resp) {
 							if (resp.readyState !== 4)
 								return;
-							// https://www.tiktok.com/@auliicravalho/video/6813323310521224454 - returns 302
 							// sometimes it can return 503 (service unavailable), but still return a video url (thanks to JoshuaCalvert on discord for reporting)
 							//   the video url still doesn't work though, so let's not check for that?
 							if (resp.status === 503) {
@@ -18401,7 +18364,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						var ext = item.url.replace(/^[^?#]+\.([^/.?#]+)(?:[?#].*)?$/, "$1");
 						if (ext !== item.url) {
 							if (!item.codecs) {
-								// https://cconcolato.github.io/media-mime-support/
 								if (ext === "mp4") {
 									//item.codecs = "avc1.640028";
 									item.codecs = "avc1.4d401f";
@@ -18720,7 +18682,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			created_date = new Date(ldjson.datePublished).getTime();
 		if (!created_date) {
 			// thanks to Bayraktar on discord for reporting:
-			// https://music.apple.com/us/album/loud-deluxe/1440895867
 			var date = get_meta(resp.responseText, "music:release_date");
 			if (date)
 				created_date = new Date(date).getTime();
@@ -18734,7 +18695,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				dates.push(created_date);
 			if (ldjson.tracks && is_array(ldjson.tracks)) {
 				// thanks to Bayraktar on discord for reporting:
-				// https://music.apple.com/us/album/loud-deluxe/1440895867
 				// find the latest upload date for any of the tracks
 				for (var _i = 0, _a = ldjson.tracks; _i < _a.length; _i++) {
 					var track = _a[_i];
@@ -19525,13 +19485,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		};
 		var newsrc, match;
 		if (string_indexof(obj.url, "/profile_images/") >= 0) {
-			// https://pbs.twimg.com/profile_images/539057632435122178/1_MUcoAZ_bigger.jpeg
-			// https://pbs.twimg.com/profile_images/642139282325417984/uXOHdmTV_mini.png
-			// https://pbs.twimg.com/profile_images/1079712585186852864/l9IiWuzk_reasonably_small.jpg
-			//   https://pbs.twimg.com/profile_images/1079712585186852864/l9IiWuzk.jpg
 			// thanks to Liz on discord:
-			// https://pbs.twimg.com/profile_images/1120032409045602304/id2Moo0W_x96.png
-			//   https://pbs.twimg.com/profile_images/1120032409045602304/id2Moo0W.png
 			//return src.replace(/_[a-zA-Z0-9]+\.([^/_]*)$/, "\.$1");
 			newsrc = obj.url
 				.replace(/[?#].*$/, "")
@@ -19544,11 +19498,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 		}
 		if (string_indexof(obj.url, "/profile_banners/") >= 0) {
-			// https://pbs.twimg.com/profile_banners/811769379020947458/1503413326/1500x500 -- stretched
-			//   https://pbs.twimg.com/profile_banners/811769379020947458/1503413326
 			// thanks to Gyuri on discord:
-			// https://pbs.twimg.com/profile_banners/4746636714/1520928319/1500x500 -- possibly not stretched?
-			//   https://pbs.twimg.com/profile_banners/4746636714/1520928319
 			newsrc = obj.url.replace(/\/[0-9]+x[0-9]+(?:[?#].*)?$/, "");
 			if (newsrc !== obj.url) {
 				obj.url = newsrc;
@@ -19568,8 +19518,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (false && !(/\/(?:card|ad|semantic_core)_img\//.test(obj.url))) {
 			// replace format=jpg to .jpg, doesn't work for /card_img/
 			// doesn't work for some tweet images too (thanks to llacb47 on github for reporting: https://github.com/qsniyg/maxurl/issues/545)
-			// https://pbs.twimg.com/media/EnlTOuPVkAEVFcG?format=jpg&name=medium
-			//   https://pbs.twimg.com/media/EnlTOuPVkAEVFcG?format=jpg&name=orig
 			if (false) {
 				newsrc = obj.url
 					.replace(/(\/[^/.?]+)\?(.*?&)?format=([^&]*)(.*?$)?/, "$1.$3?$2$4")
@@ -19590,8 +19538,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				obj.url = newsrc;
 			}
 		}
-		// http://pbs.twimg.com/tweet_video_thumb/EmCgOz9U4AA0bib.jpg
-		//   https://pbs.twimg.com/tweet_video/EmCgOz9U4AA0bib.mp4
 		match = obj.url.match(/\/tweet_video_thumb\/+([^/.?#]+)\./);
 		if (match) {
 			return {
@@ -19600,11 +19546,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 		}
 		// try various names (thanks to rEnr3n for reporting): https://github.com/qsniyg/maxurl/issues/165
-		// https://pbs.twimg.com/media/Bu4G7k3CcAA6Nx7.jpg
-		//   https://pbs.twimg.com/media/Bu4G7k3CcAA6Nx7.jpg?name=medium -- same size, anything higher doesn't work
 		// thanks to fireattack on discord for reporting:
-		// https://pbs.twimg.com/media/F7L8Rmyb0AAxAro?format=jpg&name=small
-		//   https://pbs.twimg.com/media/F7L8Rmyb0AAxAro?format=jpg&name=medium -- 404
 		var names = ["orig", "4096x4096", "large", "medium"];
 		var baseobj = obj;
 		var mobj = [];
@@ -19915,10 +19857,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		//   2015/03/30/647/n/1922564/ccc1eafd_edit_img_cover_file_864129_1397566805/i/Emma-Watson-Best-Red-Carpet-Looks.png
 		// /t85Z6EqhDjIu8EaEzfzk5hOJ1Ck/0x360:2400x2394/fit-in/728xorig/filters:format_auto-!!-:strip_icc-!!-:watermark-!popsugar-watermark.png,-5,-5,0!-/2020/01/16/687/n/1922564/4606d55d5e20819816a430.09594567_/i/selena-gomez-style-for-new-album-release-2020.jpg
 		//   2020/01/16/687/n/1922564/4606d55d5e20819816a430.09594567_/i/selena-gomez-style-for-new-album-release-2020.jpg
-		// https://images.macrumors.com/t/H0ZN9uTQCAlcNAvgJLkUkfNyHDI=/112x112/smart/article-new/2021/05/Top-Stories-59-Feature.jpg
 		//   article-new/2021/05/Top-Stories-59-Feature.jpg
-		// https://images.vs-static.com/yfr09nm8pH3P694LHLLivqhMRDg=/0x314:2999x2001/1900x0/Getty_Images_1330811041_046fcd0f40/Getty_Images_1330811041_046fcd0f40.jpg
-		// https://data.sniffspot.com/filters:format(webp)/full-fit-in/256x256/Photos/Dogs/78491/65069CDE-6004-470C-A454-90441E32EB5F.jpg
 		src = src
 			.replace(/^\/*/, "/")
 			.replace(/^\/[-_0-9a-zA-Z]{20,}=?\/+/, "/")
@@ -19951,8 +19890,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			array_foreach(images, function(image) {
 				var node = image.node;
 				// webpUrl seems to be better quality than sourceUrl?
-				// https://img.discogs.com/Amgne6j0gBvX12BXuwyyx1U6afU=/fit-in/600x600/filters:strip_icc():format(webp):mode_rgb():quality(90)/discogs-images/R-6114127-1413723322-8982.jpeg.jpg
-				// https://img.discogs.com/_4HU0V6fRalpgDVx08VPdQl7ZMk=/fit-in/600x600/filters:strip_icc():format(jpeg):mode_rgb():quality(90)/discogs-images/R-6114127-1413723322-8982.jpeg.jpg
 				out_images.push(node.fullsize.webpUrl);
 			});
 			done(out_images, 6 * 60 * 60);
@@ -20147,7 +20084,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		return true;
 	};
 	var match_file_signature = function(data) {
-		// https://en.wikipedia.org/wiki/List_of_file_signatures
 		var signatures = {
 			mp4: [
 				[null, null, null, null, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6F, 0x6D],
@@ -20426,9 +20362,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var domain_nosub = get_domain_nosub(domain);
 		var amazon_container = null;
 		if (string_indexof(domain, ".amazonaws.com") >= 0) {
-			// https://timely-api-public.s3.us-west-2.amazonaws.com/116743_phpg7Ixww_small.JPG
-			// https://pixls-discuss.s3.dualstack.us-east-1.amazonaws.com/optimized/3X/0/5/0530ef1424b7bace746cd10d2bc26b5cd58d5e27_2_690x388.png
-			// http://stezor-img-res.s3-website.eu-central-1.amazonaws.com/600x0/0eefab17-aa8b-4f8e-9017-7b9442d1ee9e
 			if (domain.match(/^s3(?:-website)?(?:\.dualstack)?(?:[-.][-a-z0-9]+)?\.amazonaws\.com/))
 				amazon_container = src.replace(/^[a-z]*:\/\/[^/]*\/+([^/]*)\/.*/, "$1");
 			else if (domain.match(/[^/]*\.s3(?:-website)?(?:\.dualstack)?(?:[-.][-a-z0-9]+)?\.amazonaws\.com/))
@@ -20452,9 +20385,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		var digitalocean_container = null;
 		if (domain_nosub === "digitaloceanspaces.com") {
-			// https://sfo2.digitaloceanspaces.com/btrtoday/uploads/20190611114017/ft.Cyberpunk2077.jpg
-			// https://btrtoday.sfo2.digitaloceanspaces.com/uploads/20190611114017/ft.Cyberpunk2077.jpg
-			// https://movieassetsdigital.sgp1.cdn.digitaloceanspaces.com/thumb/ca584e585152f32d7eeb9fb1837732ea5566d431
 			if (/^[a-z]{3}[0-9]+\.(?:cdn\.)?digitaloceanspaces\./.test(domain)) {
 				digitalocean_container = src.replace(/^[a-z]*:\/\/[^/]*\/+([^/]*)\/.*/, "$1");
 			} else {
@@ -20513,24 +20443,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		// instart logic morpheus
 		// test urls:
 		// char - 5
-		// https://c-6rtwjumjzx7877x24nrlncx2ewfspjwx2ehtr.g00.ranker.com/g00/3_c-6bbb.wfspjw.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fnrlnc.wfspjw.htrx2fzx78jw_stij_nrlx2f94x2f415044x2ftwnlnsfqx2fjzs-on-bts-wjhtwinsl-fwynx78yx78-fsi-lwtzux78-umtyt-z6x3fbx3d105x26vx3d05x26krx3doulx26knyx3dhwtux26hwtux3dkfhjx78x26n65h.rfwp.nrflj.yduj_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/49/960599/original/eun-ji-won-recording-artists-and-groups-photo-u1?w=650&q=50&fm=jpg&fit=crop&crop=faces
-		// https://c-6rtwjumjzx7877x24nrlncx2ewfspjwx2ehtr.g00.ranker.com/g00/3_c-6bbb.wfspjw.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fnrlnc.wfspjw.htrx2fzx78jw_stij_nrlx2f03x2f6698837x2ftwnlnsfqx2fmjj-hmzq-umtyt-z4x3fbx3d105x26vx3d05x26krx3doulx26knyx3dhwtux26hwtux3dkfhjx78x26n65h.rfwp.nrflj.yduj_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/58/1143382/original/hee-chul-photo-u9?w=650&q=50&fm=jpg&fit=crop&crop=faces
-		// https://c-6rtwjumjzx7877x24nrlncx2ewfspjwx2ehtr.g00.ranker.com/g00/3_c-6bbb.wfspjw.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fnrlnc.wfspjw.htrx2fzx78jw_stij_nrlx2f16x2f6757374x2ftwnlnsfqx2fmdzs-dtzsl-z7x3fbx3d105x26vx3d05x26krx3doulx26knyx3dhwtux26hwtux3dkfhjx78x26n65h.rfwp.nrflj.yduj_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/61/1202829/original/hyun-young-u2?w=650&q=50&fm=jpg&fit=crop&crop=faces
-		// https://c-7npsfqifvt0x24jnh-t-nto-dpnx2eblbnbjafex2eofu.g01.msn.com/g00/3_c-7x78x78x78.nto.dpn_/c-7NPSFQIFVT0x24iuuqtx3ax2fx2fjnh-t-nto-dpn.blbnbjafe.ofux2fufoboux2fbnqx2ffoujuzjex2fBBFFIbi.jnhx3fix3d2191x26x78x3d2031x26nx3d7x26rx3d71x26px3dgx26mx3dgx26yx3d665x26zx3d341x26j21d.nbslx3djnbhf_$/$/$/$/$
-		//   https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAEEHah.img
 		//
-		// http://c-6rtwjumjzx7877x24bbbx2esfstanx78twx2ent.g00.tomshardware.com/g00/3_c-6bbb.ytrx78mfwibfwj.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fbbb.sfstanx78tw.ntx2fx40u6x2fHfhmjfgqjHXXx3fywfhpx26n65h.rfwp.qnsp.yduj_$/$/$
-		//   https://www.nanovisor.io/@p1/CacheableCSS?track
 		//
 		// char - 8
-		// https://c-5uwzmx78pmca09x24quoqfx2ezivsmzx2ekwu.g00.ranker.com/g00/3_c-5eee.zivsmz.kwu_/c-5UWZMXPMCA09x24pbbx78ax3ax2fx2fquoqf.zivsmz.kwux2fcamz_vwlm_quox2f25x2f716313x2fwzqoqvitx2fmuui-eibawv-x78mwx78tm-qv-bd-x78pwbw-c01x3fex3d903x26px3d903x26nqbx3dkzwx78x26kzwx78x3dnikmax26yx3d48x26nux3drx78ox26q98k.uizs.quiom.bgx78m_$/$/$/$/$/$
-		//   https://imgix.ranker.com/user_node_img/47/938535/original/emma-watson-people-in-tv-photo-u23?w=125&h=125&fit=crop&crop=faces&q=60&fm=jpg
 		//
-		// http://c-6rtwjumjzx7877x24zlh-56x2ehfkjrtrx78yfynhx2ehtr.g00.cafemom.com/g00/3_c-6ymjx78ynw.hfkjrtr.htr_/c-6RTWJUMJZX77x24myyux78x3ax2fx2fzlh-56.hfkjrtrx78yfynh.htrx2fljsx2fhwtux2f705x2f695x2f25x2f7563x2f57x2f56x2f65x2f82x2fibx2futpmy32vnt27.uslx3fn65h.rfwpx3dnrflj_$/$/$/$/$/$/$/$/$/$/$/$/$
-		//   https://ugc-01.cafemomstatic.com/gen/crop/250/140/70/2018/02/01/10/37/dw/pokht87qio72.png
 		if (string_indexof(src, "/g00/") >= 0 && /\.g0[0-9]\./.test(domain)) {
 			var str = "";
 			//var i;
@@ -20571,7 +20487,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						if (count > 0) {
 							// + 2 for http://
 							var newurl = urlparts.split("/").slice(0, count + 2).join("/");
-							// https://ugc-01.cafemomstatic.com/gen/crop/250/140/70/2018/02/01/10/37/dw/pokht87qio72.png?i10c.mark=image_$
 							//newurl = newurl.split("&").slice(0,-1).join("&"); // remove &i10c.mark.link.type_...
 							newurl = newurl.replace(/[?&]i10c\.mark[^/]*$/, "");
 							if (newurl)
@@ -24556,6 +24471,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nowww === "octane-magazine.com" && /\/app\/+uploads\//.test(src)) ||
 			domain === "pic.mingtuiw.com" ||
 			(domain_nowww === "opcinailidza.ba" && string_indexof(src, "/skladiste/") >= 0) ||
+			(domain_nowww === "felt.co.nz" && /\/media\/+blog\//.test(src)) ||
 			domain === "cdn.entameclip.com") {
 			src = src.replace(/-[0-9]+x[0-9]+\.([^/]*(?:[?#].*)?)$/, ".$1");
 		}
@@ -26515,7 +26431,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				domain.match(/images[0-9]*\./))) {
 			var bad_if = [{
 					headers: {
-						"Last-Modified": "Thu, 06 Aug 2026 13:12:33 GMT",
 						"Content-Length": "8091",
 						"Content-Type": "image/jpeg"
 					}
@@ -48729,7 +48644,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (newsrc !== src)
 				return "https://i.imgur.com/" + newsrc;
 		}
-		if (domain_nowww === "fappenist.com") return src.replace(/(\/Uploads\/+Media\/+[^/]*\/+[^/]*\/+[0-9]+\/+)[a-z]_([0-9a-f]+\.[^/.]*)(?:[?#].*)?$/, "$1$2");
+		if (domain_nowww === "fappenist.com") {
+			if (/\/Media\/+[A-Z][a-z]+[0-9]+\/+[A-Z][a-z]+[0-9]+\/+[0-9]+\//.test(src)) {
+				newsrc = src.replace(/\/[a-z]_([0-9a-f]+\.[^/.?#]+)(?:[?#].*)?$/, "/$1");
+				if (newsrc !== src)
+					return newsrc;
+				newsrc = src.replace(/\.[a-zA-Z]+(?:[?#].*)?$/, ".m4v");
+				if (newsrc !== src) {
+					return {
+						url: newsrc,
+						video: true
+					};
+				}
+			}
+		}
 		if (domain_nowww === "hitek.fr") return src.replace(/(\/img\/+products\/+.*?\/+photos\/+)w_([^/]*)(?:[?#].*)?$/, "$1$2");
 		if (domain === "cdn.dribbble.com") {
 			newsrc = src.replace(/\?.*/, "");
@@ -72543,7 +72471,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			}
 		}
-		if (domain === "starzone.ragalahari.com") return src.replace(/(\/[a-z]+[0-9]{4}\/+[^/]+\/+[^/]+\/+[^/]+[0-9]+)t\./, "$1.");
+		if (domain === "starzone.ragalahari.com" ||
+			domain === "img.ragalahari.com") {
+			return src.replace(/(\/[a-z]+[0-9]{4}\/+[^/]+\/+[^/]+\/+[^/]+[0-9]+)t\./, "$1.");
+		}
 		if (domain === "d1ldvf68ux039x.cloudfront.net" ||
 			domain === "d2cto119c3bgok.cloudfront.net") {
 			newsrc = src.replace(/^[a-z]+:\/\/[^/]+\/+.*\/(photos\/+[0-9]{4}\/+[0-9]+)\/+[^/]+(\.[a-z]+)(?:[?#].*)?$/, "https://d34w7g4gy10iej.cloudfront.net/$1$2");
@@ -75921,6 +75852,54 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					bad: "mask"
 				};
 		}
+		if (domain_nowww === "tezfiles.com") {
+			var query_tezfiles_1 = function(fid, cb) {
+				api_query("tezfiles:" + fid, {
+					url: "https://api.tezfiles.com/v1/files/" + fid + "?referer=",
+					headers: {
+						Accept: "application/json, text/plain, */*",
+						Origin: "https://tezfiles.com",
+						Referer: "https://tezfiles.com/",
+						"Sec-Fetch-Dest": "empty",
+						"Sec-Fetch-Mode": "cors",
+						"Sec-Fetch-Site": "same-site"
+					},
+					json: true,
+					imu_mode: "xhr"
+				}, cb, function(done, resp, cache_key) {
+					var baseobj = {
+						extra: {
+							page: "https://tezfiles.com/file/" + fid
+						}
+					};
+					if (resp.name) {
+						baseobj.extra.caption = resp.name;
+						baseobj.filename = resp.name;
+					}
+					var urls = [];
+					if (resp.videoPreview) {
+						urls.push({
+							url: resp.videoPreview.video,
+							video: true
+						});
+					}
+					if (resp.covers) {
+						if (resp.covers.original)
+							urls.push(resp.covers.original);
+					}
+					return done(fillobj_urls(urls, baseobj), 60 * 60);
+				});
+			};
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+file\/+([0-9a-f]+)(?:[?#].*)?$/,
+				run: function(cb, match) {
+					query_tezfiles_1(match[1], cb);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+		}
+		if (domain === "cdn-prd.ggac.com") return src.replace(/(\/ggac\/+work\/+image\/+[0-9]{4}\/+[0-9]{2}\/+[0-9]{2}\/+[-0-9a-f]{10,})-[0-9]+x\./, "$1.");
 		if (src.match(/\/ImageGen\.ashx\?/)) {
 			return urljoin(src, src.replace(/.*\/ImageGen\.ashx.*?image=([^&]*).*/, "$1"));
 		}
@@ -77329,10 +77308,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return {
 				gallery: function(el, nextprev) {
 					// thanks to nimuxoha on github: https://github.com/qsniyg/maxurl/issues/279
-					// https://www.allmusic.com/album/release/mr0002329530
-					// https://www.allmusic.com/album/release/mr0002781134 -- no gallery
-					// https://www.allmusic.com/album/release/mr0000570239
-					// https://www.allmusic.com/album/release/mr0001144566 -- no gallery
 					if (el.tagName !== "IMG" || !el.parentElement)
 						return "default";
 					if (!el.classList.contains("gallery-main-image"))
@@ -77385,7 +77360,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				element_ok: function(el) {
 					var current = el;
 					while ((current = current.parentElement)) {
-						// https://www.modelmayhem.com/portfolio/pic/45372959
 						if (current.tagName === "DIV" && current.id === "viewpic") {
 							return true;
 						}
@@ -77475,7 +77449,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			};
 		}
 		if (host_domain_nowww === "gog.com") {
-			// https://www.gog.com/game/virtuaverse
 			return {
 				gallery: function(el, nextprev) {
 					var current = el;
@@ -77507,7 +77480,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (host_domain_nosub === "booth.pm") {
 			return {
 				element_ok: function(el) {
-					// https://hawawa-temple.booth.pm/
 					// thumbnails on https://hawawa-temple.booth.pm/items/1219489
 					if (el.tagName === "DIV" && (el.classList.contains("swap-image") || el.classList.contains("thumb")) && el.children.length > 0 && el.children[0].tagName === "IMG") {
 						return el.children[0];
@@ -78622,7 +78594,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						_apply(big_fullurld);
 						// _apply is also needed for bigimage'd album_links
 						// thanks to fireattack on discord for reporting:
-						// https://repotama.com/wp-content/uploads/2023/11/am_gakusai2023_01.jpg without audio redirection enabled crashes because the object isn't filled
 						// pastobjs.length check is needed because pastobjs = [] in this case
 						newhref = null;
 						currentobj = pastobjs[0];
@@ -79244,7 +79215,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var header = ""; // unneeded
 		var svgdoc = header + newel.outerHTML;
 		// thanks to Rnksts on discord for these test images (base64 encode didn't work for unicode characters)
-		// https://codepen.io/Rnksts/full/KKdJWvq
 		return "data:image/svg+xml," + encodeURIComponent(svgdoc);
 	};
 	var get_canvas_src = function(el, format) {
@@ -79741,8 +79711,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (!content_type)
 						content_type = "";
 					content_type = content_type.toLowerCase();
-					// https://1.f.ix.de/scale/crop/3840x2160/q75/se/ct/motive/image/4291/ct-motiv-07-2019_3840x2160.jpg
-					//   https://www.heise.de/ct/motive/image/4291/ct-motiv-07-2019_3840x2160.jpg -- no content-type header
 					if ((content_type.match(/text\/html/) || !content_type) && !obj.head_wrong_contenttype &&
 						ok_error !== true) {
 						var err_txt = "Error: Not an image: " + (content_type || "(no content-type)");
@@ -79761,7 +79729,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							// such as [image/png] (server bug)
 							content_type.match(/^ *\[/)) && !obj.head_wrong_contenttype) ||
 							(headers["content-disposition"] &&
-								// https://cdn1.epicgames.com/spt-assets/3dafb7abbfc34385ba581cad1424865a/not-in-use--total-war-three-kingdoms-a8u58.jpg
 								// content-disposition: download
 								headers["content-disposition"].toLowerCase().match(/^ *(?:attachment|download)/))) {
 							console_error("Forces download");
@@ -82015,7 +81982,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		// Under Waterfox, if offsetInlineStart is set to anything (even unset), it'll set the left to 0
 		// Thanks to decembre on github for reporting this: https://github.com/qsniyg/maxurl/issues/14#issuecomment-531080061
 		el.style.removeProperty("offset-inline-start");
-		// https://developer.chrome.com/en/blog/tablesng/ breaks without this with reduced-motion, thanks to Noodlers for reporting
 		el.style.setProperty("transition-duration", "0s", "important");
 	}
 	function check_bad_if(badif, resp) {
@@ -82253,7 +82219,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		a.onload = function(e) {
 			try {
 				var result = e.target.result;
-				// https://gidstats.com/fighters/alex_pereira.html
 				// data:image/webp; charset="utf-8";base64,...
 				// due to: Content-Type: image/webp; charset="utf-8"
 				result = result.replace(/^(data:[^;]+;)\s*charset=[^;]+;/, "$1");
@@ -82312,7 +82277,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 	};
 	var preprocess_subtitles = function(subtitles) {
 		var newsubs = deepcopy(subtitles);
-		// https://en.wikipedia.org/wiki/IETF_language_tag
 		var langcodemap = {
 			"arabic": "ar",
 			"العربية": "ar",
@@ -84782,8 +84746,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								var a_dec = decodeURIComponent(a);
 								if (is_amazingcdn_mp4_problem_1) {
 									// FIXME: somewhat hacky
-									// https://media3.amazingcdn.net/.../media=hls/{hex}_{hex}.mp4 -- m3u8
-									// https://media3.amazingcdn.net/.../media=hls/seg=seg-1-v1-a1.ts/{hex}_{hex}.mp4 -- ts
 									if (/\/media=hls\//.test(a_dec)) {
 										if (/\/seg=[^/]+\.ts\//.test(a_dec))
 											a = replace_ext("ts");
@@ -85624,7 +85586,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 								}
 								// thanks to fireattack on discord for reporting.
 								// test: https://hiyoko-bunko.com/specials/h0xmtix1pv/
-								// https://images.microcms-assets.io/protected/ap-northeast-1:92243b3c-cb7c-44e8-9c84-28ba954120c5/service/hiyoko-bunko/media/hb_sns_%E3%82%A4%E3%83%98%E3%82%99%E3%83%B3%E3%83%88%E5%BD%93%E6%97%A5_200831.jpg
 								if (found_filename_from_url) {
 									newobj.filename = decodeURIComponent(newobj.filename);
 								}
@@ -86869,7 +86830,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 									// don't !important because it'll override the waiting cursor for automatic (gallery) popups
 									img.style.cursor = "pointer";
 								}
-								// https://stackoverflow.com/questions/7774814/remove-white-space-below-image
 								img.style.verticalAlign = "bottom";
 								set_important_style(img, "display", "block");
 								update_img_display = function(style) {
@@ -88036,7 +87996,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			//var computed_style = get_computed_style(el);
 			// computed_style is slow, and also might not be what we're looking for, as it might contain the parent's zoom
 			// this is still very slow though (50ms on facebook)
-			// https://thisistian.github.io/publication/real-time-subsurface-with-adaptive-sampling/
 			// math tags don't have style
 			// TS removes the "zoom" property from CSSStyleDeclaration
 			if ("style" in el && el.style.zoom) {
@@ -88215,7 +88174,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						(visible_valid && style.visibility === "hidden")) {
 						return false;
 					}
-					// https://www.msn.com/en-us/music/news/the-weeknd-calls-grammys-corrupt-slams-lack-of-transparency-after-nominations-shutout/ar-BB1bkAHH ("more for you" section)
 					// a higher element has visibility: hidden, but a lower one has visibility: visible
 					if (visible_valid && style.visibility === "visible") {
 						visible_valid = false;
@@ -88297,7 +88255,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					};
 				}
 				// blank images
-				// https://www.harpersbazaar.com/celebrity/red-carpet-dresses/g7565/selena-gomez-style-transformation/?slide=2
 				var el_style = null;
 				if (el) {
 					el_style = window.getComputedStyle(el) || el.style;
@@ -88323,9 +88280,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						return false;
 					}
 				}
-				// https://www.smugmug.com/
-				// https://www.vogue.com/article/lady-gaga-met-gala-2019-entrance-behind-the-scenes-video
-				// https://www.pinterest.com/
 				if (!check_visible(el)) {
 					if (_nir_debug_) nir_debug("find_source", "Invisible: image", el);
 					return false;
@@ -88439,22 +88393,12 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						return;
 					var ssources = [];
 					var srcset = el.srcset;
-					// https://www.erinyamagata.com/art-direction/kiernan-shipka
-					// https://format-com-cld-res.cloudinary.com/image/private/s--hNRUHHWH--/c_crop,h_1596,w_1249,x_0,y_0/c_fill,g_center,w_2500/fl_keep_iptc.progressive,q_95/v1/986aaf7dd74bd5041ddfc495c430bf0d/KShipkaR29MW_FULL_3468.jpg?2500 2500w 3194h, https://format-com-cld-res.cloudinary.com/image/private/s--VSup0NR3--/c_crop,h_1596,w_1249,x_0,y_0/c_fill,g_center,w_900/fl_keep_iptc.progressive,q_95/v1/986aaf7dd74bd5041ddfc495c430bf0d/KShipkaR29MW_FULL_3468.jpg?900 900w 1150h
 					// newlines: https://www.rt.com/russia/447357-miss-moscow-2018-photos/
 					//
-					// https://cdni.rt.com/files/2018.12/xxs/5c221e1ffc7e9397018b4600.jpg 280w,
-					// https://cdni.rt.com/files/2018.12/xs/5c221e1ffc7e9397018b4601.jpg 320w,
-					// https://cdni.rt.com/files/2018.12/thumbnail/5c221e1ffc7e9397018b45ff.jpg 460w,
-					// https://cdni.rt.com/files/2018.12/m/5c221e1ffc7e9397018b4602.jpg 540w,
-					// https://cdni.rt.com/files/2018.12/l/5c221e1ffc7e9397018b4603.jpg 768w,
-					// https://cdni.rt.com/files/2018.12/article/5c221e1ffc7e9397018b45fe.jpg 980w,
-					// https://cdni.rt.com/files/2018.12/xxl/5c221e20fc7e9397018b4604.jpg 1240w
 					while (srcset.length > 0) {
 						var old_srcset = srcset;
 						srcset = srcset.replace(/^\s+/, "");
 						// reference: https://html.spec.whatwg.org/multipage/images.html#srcset-attribute
-						// https://mindbodygreen-res.cloudinary.com/image/upload/c_fill,g_auto,w_70,h_70,q_auto,f_auto,fl_lossy/usr/RhDUPFE.jpg, https://mindbodygreen-res.cloudinary.com/image/upload/c_fill,g_auto,w_70,h_70,q_auto,f_auto,fl_lossy/dpr_2.0/usr/RhDUPFE.jpg 2x
 						var match = srcset.match(/^(\S+)(?:,\s+.*)?$/);
 						if (!match)
 							match = srcset.match(/^(\S+(?:\s+[^,]+)?)(?:,[\s\S]*)?\s*$/);
@@ -88471,7 +88415,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					if (el.sizes) {
 						sizes = el.sizes.split(",");
 					}
-					// https://www.gamestar.de/artikel/red-dead-redemption-2-pc-vorabversion-mit-limit-bei-120-fps-directx-12-und-vulkan,3350718.html
 					// sidebar articles: //8images.cgames.de/images/gamestar/256/red-dead-redemption-2_6062507.jpg, //8images.cgames.de/images/gamestar/210/red-dead-redemption-2_6062507.jpg 2x
 					for (var i = 0; i < ssources.length; i++) {
 						var src = norm(ssources[i].replace(/^(\S+)(?:\s+[\s\S]+)?\s*$/, "$1"));
@@ -88479,7 +88422,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						if (!addImage(src, el, { layer: layer }))
 							continue;
 						//picture_sources[src] = sources[src];
-						// https://www.antoineverglas.com/fashion
 						// <img srcset=...>, parentElement is DIV, not PICTURE
 						var el_parent = el.parentElement;
 						if (el_parent) {
@@ -88491,7 +88433,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						//sources[src].picture = el.parentElement;
 						if (desc) {
 							sources[src].desc = desc;
-							// https://format-com-cld-res.cloudinary.com/image/pr…dc82/004_003_03-000083520001.jpg?2500 2500w 1831h
 							while (desc.length > 0) {
 								desc = desc.replace(/^\s+/, "");
 								var whxmatch = desc.match(/^([0-9.]+)([whx])(?:\s+[0-9.]+[\s\S]*)?\s*$/);
@@ -88665,7 +88606,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							var number = parseFloat(whxmatch[1]);
 							if (number > 0) {
 								var unit = whxmatch[2];
-								// https://drafts.csswg.org/css-values-3/#cm
 								if (unit === "dppx") {
 									number *= 96;
 									unit = "dpi";
@@ -89037,7 +88977,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (!el)
 				return null;
 			var elparent = get_element_parent(el);
-			// https://www.gog.com/game/shadow_warrior_complete
 			// "Buy series" gallery
 			if (array_indexof(["SOURCE", "IMG"], el.tagName) >= 0 && elparent && array_indexof(["PICTURE", "VIDEO"], elparent.tagName) >= 0) {
 				el = elparent;
@@ -89442,7 +89381,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					return parent_zindex;
 				} else {
 					zindex = parseFloat(zindex);
-					// https://robertsspaceindustries.com/orgs/LUG/members
 					if (zindex < parent_zindex)
 						return parent_zindex + zindex; // hack:
 					// <div style="z-index: 9"></div>
@@ -89874,7 +89812,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				wrap_gallery_func(nextprev, origel, el, resolve, new_options);
 			});
 		}
-		// https://developer.chrome.com/en/blog/tablesng/
 		// keeps re-requesting the same element, which causes massive performance issues
 		// <img alt="correct and incorrect table rendering" height="333" loading="lazy" sizes="(min-width: 800px) 800px, calc(100vw - 48px)" src="https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?auto=format" srcset="https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=200 200w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=228 228w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=260 260w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=296 296w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=338 338w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=385 385w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=439 439w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=500 500w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=571 571w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=650 650w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=741 741w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=845 845w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=964 964w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1098 1098w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1252 1252w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1428 1428w, https://developer-chrome-com.imgix.net/image/HodOHWjMnbNw56hvNASHWSgZyAf2/Ms8AqAJn1oKmM1thWYut.png?w=1600 1600w" width="800">
 		var valid_el_cache = new IMUCache();
