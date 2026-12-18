@@ -23055,7 +23055,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 					"X-IG-App-ID": "936619743392459", // instagramWebDesktopFBAppId
 					"X-IG-Max-Touch-Points": maxtouchpoints,
 					"X-Requested-With": "XMLHttpRequest",
-					"Origin": "https://www.instagram.com",
+					"Origin": "https://www.instagram.com", // FIXME: remove?
 					"Referer": "https://www.instagram.com/",
 					"Sec-Fetch-Site": "same-origin",
 					"Sec-Fetch-Mode": "cors",
@@ -32509,6 +32509,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			// thanks to anonymous:
 			(domain_nowww === "opcinailidza.ba" && string_indexof(src, "/skladiste/") >= 0) ||
 			// thanks to anonymous for reporting:
+			(domain_nowww === "felt.co.nz" && /\/media\/+blog\//.test(src)) ||
+			// thanks to anonymous for reporting:
 			domain === "cdn.entameclip.com") {
 			src = src.replace(/-[0-9]+x[0-9]+\.([^/]*(?:[?#].*)?)$/, ".$1");
 		}
@@ -34797,7 +34799,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				domain.match(/images[0-9]*\./))) {
 			var bad_if = [{
 					headers: {
-						"Last-Modified": "Thu, 06 Aug 2026 13:12:33 GMT",
+						//"Last-Modified": "Thu, 06 Aug 2026 13:12:33 GMT",
 						"Content-Length": "8091",
 						"Content-Type": "image/jpeg"
 					}
@@ -90712,7 +90714,9 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 				}
 			}
 		}
-		if (domain === "starzone.ragalahari.com") {
+		if (domain === "starzone.ragalahari.com" ||
+			// thanks to anonymous for reporting:
+			domain === "img.ragalahari.com") {
 			// thanks to anonymous for reporting:
 			return src.replace(/(\/[a-z]+[0-9]{4}\/+[^/]+\/+[^/]+\/+[^/]+[0-9]+)t\./, "$1.");
 		}
@@ -94630,6 +94634,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			});
 			if (newsrc)
 				return newsrc;
+		}
+		if (domain === "cdn-prd.ggac.com") {
+			// thanks to anonymous for reporting:
+			return src.replace(/(\/ggac\/+work\/+image\/+[0-9]{4}\/+[0-9]{2}\/+[0-9]{2}\/+[-0-9a-f]{10,})-[0-9]+x\./, "$1.");
 		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {

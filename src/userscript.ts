@@ -24839,12 +24839,12 @@ var $$IMU_EXPORT$$;
 			});
 		};
 
-		var web_api_call = function(url, cb) {
+		var web_api_call = function(url:string, cb) {
 			if (!do_request) {
 				return cb(null);
 			}
 
-			var run_request = function(wwwclaim, csrftoken, websessionid) {
+			var run_request = function(wwwclaim:string, csrftoken:string, websessionid:string) {
 				if (!wwwclaim) {
 					console_warn("Unable to find value for x-ig-www-claim header");
 				}
@@ -24864,7 +24864,7 @@ var $$IMU_EXPORT$$;
 					console_warn("Unable to find maxTouchPoints");
 				}
 
-				var headers = {
+				var headers:Record<string, string> = {
 					"Accept": "*/*",
 					"X-ASBD-ID": "359341", // .ASBD_ID, todo: fetch! -- same as of june 28 2022
 						// not always sent though?
@@ -24877,7 +24877,7 @@ var $$IMU_EXPORT$$;
 					"X-IG-App-ID": "936619743392459", // instagramWebDesktopFBAppId
 					"X-IG-Max-Touch-Points": maxtouchpoints,
 					"X-Requested-With": "XMLHttpRequest",
-					"Origin": "https://www.instagram.com",
+					"Origin": "https://www.instagram.com", // FIXME: remove?
 					"Referer": "https://www.instagram.com/",
 					"Sec-Fetch-Site": "same-origin",
 					"Sec-Fetch-Mode": "cors",
@@ -35750,6 +35750,8 @@ var $$IMU_EXPORT$$;
 			// thanks to anonymous:
 			(domain_nowww === "opcinailidza.ba" && string_indexof(src, "/skladiste/") >= 0) ||
 			// thanks to anonymous for reporting:
+			(domain_nowww === "felt.co.nz" && /\/media\/+blog\//.test(src)) ||
+			// thanks to anonymous for reporting:
 			domain === "cdn.entameclip.com"
 			) {
 			src = src.replace(/-[0-9]+x[0-9]+\.([^/]*(?:[?#].*)?)$/, ".$1");
@@ -38433,7 +38435,7 @@ var $$IMU_EXPORT$$;
 
 			let bad_if = [{
 				headers: {
-					"Last-Modified": "Thu, 06 Aug 2026 13:12:33 GMT",
+					//"Last-Modified": "Thu, 06 Aug 2026 13:12:33 GMT",
 					"Content-Length": "8091",
 					"Content-Type": "image/jpeg"
 				}
@@ -104037,7 +104039,9 @@ var $$IMU_EXPORT$$;
 			}
 		}
 
-		if (domain === "starzone.ragalahari.com") {
+		if (domain === "starzone.ragalahari.com" ||
+			// thanks to anonymous for reporting:
+			domain === "img.ragalahari.com") {
 			// thanks to anonymous for reporting:
 			return src.replace(/(\/[a-z]+[0-9]{4}\/+[^/]+\/+[^/]+\/+[^/]+[0-9]+)t\./, "$1.");
 		}
@@ -108477,6 +108481,11 @@ var $$IMU_EXPORT$$;
 				}
 			});
 			if (newsrc) return newsrc;
+		}
+
+		if (domain === "cdn-prd.ggac.com") {
+			// thanks to anonymous for reporting:
+			return src.replace(/(\/ggac\/+work\/+image\/+[0-9]{4}\/+[0-9]{2}\/+[0-9]{2}\/+[-0-9a-f]{10,})-[0-9]+x\./, "$1.");
 		}
 
 
