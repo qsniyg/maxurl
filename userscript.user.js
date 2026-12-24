@@ -44698,6 +44698,8 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return src.replace(/_(?:m|thumb)(\?.*)?$/, "$1");
 		}
 		if (domain === "static-mercari-jp-imgtr2.akamaized.net" ||
+			// thanks to Froktime on github: https://github.com/qsniyg/maxurl/issues/1676
+			domain === "u-mercari-images.mercdn.net" ||
 			domain === "mercari-images.global.ssl.fastly.net") {
 			return src
 				.replace(/\/thumb\/+(photos|members)\/+/, "/$1/")

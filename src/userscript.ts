@@ -49975,6 +49975,8 @@ var $$IMU_EXPORT$$;
 		}
 
 		if (domain === "static-mercari-jp-imgtr2.akamaized.net" ||
+			// thanks to Froktime on github: https://github.com/qsniyg/maxurl/issues/1676
+			domain === "u-mercari-images.mercdn.net" ||
 			domain === "mercari-images.global.ssl.fastly.net") {
 			return src
 				.replace(/\/thumb\/+(photos|members)\/+/, "/$1/")
