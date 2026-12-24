@@ -31948,6 +31948,8 @@ var $$IMU_EXPORT$$;
 			(domain === "media.rolex.com" && /\/image\/+upload\//.test(src)) ||
 			// thanks to anonymous for reporting:
 			(domain_nosub === "consumerreports.org" && /\.images\./.test(domain)) ||
+			// thanks to anonymous for reporting:
+			(domain === "media.formula1.com" && /\/image\/+upload\//.test(src)) ||
 			// thanks to karpuzikov on github: https://github.com/qsniyg/maxurl/issues/1066
 			domain === "resource.logitechg.com") {
 			newsrc = src
@@ -32497,9 +32499,12 @@ var $$IMU_EXPORT$$;
 			newsrc = src
 				.replace(/\/styles\/+.*?\/+(?:public|private)\//, "/")
 				.replace(/\/imagecache\/+[^/]*\/+(?:files\/)?/, "/");
-			if (newsrc !== src)
-				return newsrc;
+			if (newsrc !== src) {
+				return newsrc
+					.replace(/(\.(?:jpe?g|png))\.webp([?#].*)?$/i, "$1$2");
+			}
 
+			// FIXME: do we need this extra check?
 			newsrc = src.replace(/(\.(?:jpe?g|png))\.webp([?#].*)?$/i, "$1$2");
 			if (newsrc !== src)
 				return newsrc;
@@ -45262,7 +45267,7 @@ var $$IMU_EXPORT$$;
 			// thanks to schleeb on github: https://github.com/qsniyg/maxurl/issues/1471
 			(domain_nosub === "selti-delivery.ru" && /^simp[0-9]*\./.test(domain)) ||
 			// thanks to unaware on discord:
-			(domain_nosub === "cuckcapital.cr" && /^simp[0-9]*\./.test(domain)) ||
+			domain_nosub === "cuckcapital.cr" ||
 			// thanks to anonymous for reporting:
 			(domain_nosub === "jpg6.su" && string_indexof(src, "/images/") >= 0) ||
 			// thanks to vscum on github: https://github.com/qsniyg/maxurl/issues/1166
@@ -59225,7 +59230,8 @@ var $$IMU_EXPORT$$;
 		}
 
 		if (domain === "assets.mycast.io") {
-			return src.replace(/(\/[0-9]+)_[a-z]+(\.[^/.]*)$/, "$1_original$2");
+			// thanks to lololol on discord:
+			return src.replace(/(\/(?:[^/.#?]*-)?[0-9]+)_[a-z]+(\.[^/.]*)$/, "$1_original$2");
 		}
 
 		if (domain === "cdn.cinemur.fr") {
@@ -104951,7 +104957,7 @@ var $$IMU_EXPORT$$;
 		}
 
 		if (domain_nowww === "goonbox.cr") {
-			if (/\/assets\/+desktop-[^/]+\./.test(src))
+			if (/\/assets\/+(?:desktop|mobile)-[^/]+\./.test(src))
 				return {
 					url: src,
 					bad: "mask" // background
@@ -104979,7 +104985,7 @@ var $$IMU_EXPORT$$;
 						extra: {
 							created_date: new Date(resp.image.created_at).getTime(),
 							updated_date: new Date(resp.image.updated_at).getTime(),
-							author_username: resp.image.user.username,
+							author_username: resp.uploader.username,
 							page: "https://" + domain + "/img/" + id
 						},
 						headers: {
@@ -105001,9 +105007,10 @@ var $$IMU_EXPORT$$;
 			if (newsrc) return newsrc;
 		}
 
-		if (domain_nosub === "cuckcapital.cr" && /^simp[0-9]*\./.test(domain) && options.element) {
+		if (domain_nosub === "cuckcapital.cr" && options.element) {
 			// thanks to randomuser1574 on github for reporting: https://github.com/qsniyg/maxurl/issues/1639
 			// for forums
+			// thanks to mahhorn56 on discord:
 			let link = common_functions["get_link_el_matching"](options.element, /^[a-z]+:\/\/goonbox\.cr\/+img\/+[0-9a-zA-Z]+(?:[?#].*)?$/);
 			if (link) {
 				return {
@@ -108486,6 +108493,23 @@ var $$IMU_EXPORT$$;
 		if (domain === "cdn-prd.ggac.com") {
 			// thanks to anonymous for reporting:
 			return src.replace(/(\/ggac\/+work\/+image\/+[0-9]{4}\/+[0-9]{2}\/+[0-9]{2}\/+[-0-9a-f]{10,})-[0-9]+x\./, "$1.");
+		}
+
+		if (domain === "insight.randomhouse.com") {
+			// thanks to anonymous for reporting:
+			return src.replace(/(:\/\/[^/]+\/+)fullpage\.do\?/, "$1masterimage.do?");
+		}
+
+		if (domain_nowww === "iluxine.com") {
+			// thanks to anonymous for reporting:
+			return src.replace(/(\/static\/+pics\/+[0-9]+\/+)t([0-9]+\.)/, "$1$2");
+		}
+
+		if (domain_nowww === "screenscraper.fr") {
+			// thanks to olipra on github: https://github.com/qsniyg/maxurl/issues/1677
+			if (/:\/\/[^/]+\/+image\.php\?/.test(src)) {
+				return add_queries(remove_queries(src, ["maxheight"]), {"maxwidth": "5999"});
+			}
 		}
 
 
