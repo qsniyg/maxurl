@@ -11,6 +11,7 @@ Improvements:
 Bugfixes:
 
  * Fix source elements being ignored as sources when popping up for video tags
+ * Fix downloads not working where popups work due to incorrect headers
 
 Special thanks to GHVirus, exurd, kapa-fanta, rudolphos, iotaOmicron, fyhtma, sn3akyb3ar, a-random-lemurian, Froktime, Regis, FecklessFeck, rudolphos, adz, randomuser1574, xrock, KyuJuEX099, lololol, mahhorn56, olipra for their contributions and reports for this release
 

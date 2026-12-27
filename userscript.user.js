@@ -2349,8 +2349,19 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		var norm = function(url) { return url.replace(/^([a-z]+:\/\/[^/]+\/+).*/, "$1"); };
 		return norm(url1) === norm(url2);
 	};
-	var finalize_imu_headers = function(headers) {
+	var finalize_imu_headers = function(headers, imu_obj) {
 		headers = deepcopy(headers);
+		if (!headers || Object.keys(headers).length === 0) {
+			var referer_host = window.location.href;
+			if (!/^https?:\/\//.test(referer_host)) // e.g. file://
+				referer_host = "";
+			headers = {
+				//"Origin": url_domain,
+				"Referer": referer_host
+			};
+		} else if (!headers.Origin && !headers.origin) {
+			//headers.Origin = url_domain;
+		}
 		if (settings.disable_webp_autoconvert && headerobj_get(headers, "Accept") === void 0) {
 			// squarespace requires */*;q=0.8 instead of */*
 			headerobj_set(headers, "Accept", "*/*;q=0.8");
@@ -2361,6 +2372,34 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			}
 			if (headerobj_get(headers, "Pragma") === void 0) {
 				headerobj_set(headers, "Pragma", "no-cache");
+			}
+		}
+		var add_headers = {};
+		if (imu_obj) {
+			if (imu_obj.media_info && imu_obj.media_info.type === "image") {
+				add_headers["Sec-Fetch-Dest"] = "image";
+				add_headers["Sec-Fetch-Mode"] = "no-cors";
+			}
+			if (imu_obj.url && headerobj_get(headers, "Referer") !== void 0) {
+				var referer = headerobj_get(headers, "Referer");
+				var imu_domain = get_domain_from_url(imu_obj.url);
+				var referer_domain = get_domain_from_url(referer);
+				if (imu_domain === referer_domain) {
+					add_headers["Sec-Fetch-Site"] = "same-origin";
+				} else {
+					var imu_domain_nosub = get_domain_nosub(imu_domain);
+					var referer_domain_nosub = get_domain_nosub(referer_domain);
+					if (imu_domain_nosub === referer_domain_nosub) {
+						add_headers["Sec-Fetch-Site"] = "same-site";
+					} else {
+						add_headers["Sec-Fetch-Site"] = "cross-site";
+					}
+				}
+			}
+		}
+		for (var header in add_headers) {
+			if (headerobj_get(headers, header) === void 0) {
+				headerobj_set(headers, header, add_headers[header]);
 			}
 		}
 		return headers;
@@ -2417,8 +2456,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return do_browser_download(imu, filename, cb);
 		}
 		imu = deepcopy(imu);
-		if (imu.headers)
-			imu.headers = finalize_imu_headers(imu.headers);
+		imu.headers = finalize_imu_headers(imu.headers, imu);
 		if (is_extension) {
 			extension_send_message({
 				type: "download",
@@ -29055,6 +29093,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			(domain_nosub === "consumerreports.org" && /\.images\./.test(domain)) ||
 			// thanks to anonymous for reporting:
 			(domain === "media.formula1.com" && /\/image\/+upload\//.test(src)) ||
+			// thanks to anonymous for reporting:
+			(domain === "media.i.allsaints.com" && /\/image\/+list\//.test(src)) ||
+			// thanks to anonymous for reporting:
+			(domain === "media.thereformation.com" && /\/image\/+upload\//.test(src)) ||
 			// thanks to karpuzikov on github: https://github.com/qsniyg/maxurl/issues/1066
 			domain === "resource.logitechg.com") {
 			newsrc = src
@@ -91565,7 +91607,6 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 						extra: {
 							created_date: new Date(resp.image.created_at).getTime(),
 							updated_date: new Date(resp.image.updated_at).getTime(),
-							author_username: resp.uploader.username,
 							page: "https://" + domain + "/img/" + id
 						},
 						headers: {
@@ -91573,6 +91614,11 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 							Referer: "https://" + domain_nowww + "/img/" + id
 						}
 					};
+					// thanks to mahhorn56 on discord for reporting:
+					// no uploader:
+					// with:
+					if (resp.uploader)
+						obj.extra.author_username = resp.uploader.username;
 					return done(obj, 6 * 60 * 60);
 				});
 			};
@@ -94040,7 +94086,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		if (domain === "cdn-images.farfetch-contents.com") {
 			// thanks to anonymous for reporting:
-			return src.replace(/(\/[0-9]{2}\/+[0-9]+_[0-9]+)_[0-9]+\./, "$1.");
+			return {
+				url: src.replace(/(\/[0-9]{2}\/+[0-9]+_[0-9]+)_[0-9]+\./, "$1."),
+				head_wrong_contentlength: true
+			};
 		}
 		if (domain_nowww === "scania.com" ||
 			// thanks to anonymous for reporting:
@@ -94661,6 +94710,71 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			if (/:\/\/[^/]+\/+image\.php\?/.test(src)) {
 				return add_queries(remove_queries(src, ["maxheight"]), { "maxwidth": "5999" });
 			}
+		}
+		if (domain_nowww === "nightpics.de") {
+			if (/\/img\/+bg_[a-z]+\./.test(src))
+				return {
+					url: src,
+					bad: "mask"
+				};
+			// thanks to anonymous for reporting:
+			newsrc = website_query({
+				website_regex: /^[a-z]+:\/\/[^/]+\/+albums\/+viewpic\/+([^/?#.]+)(?:[?#].*)?$/,
+				query_for_id: "https://" + domain + "/albums/viewpic/${id}",
+				allow_hostresp_for_match: true,
+				process: function(done, resp, cache_key, url_match) {
+					var id = url_match[1];
+					var host_match = resp.responseText.match(/var host\s*=\s*'([^']+)'/);
+					var album_match = resp.responseText.match(/var albumKey\s*=\s*'([^']+)'/);
+					var pictures_match = resp.responseText.match(/var pictures\s*=\s*JSON\.parse\('([^']+)'\)/);
+					if (!host_match || !album_match || !pictures_match) {
+						console_error(cache_key, "Unable to find match for", resp, { host_match: host_match, album_match: album_match, pictures_match: pictures_match });
+						return done(null, false);
+					}
+					var album_links = [];
+					var our_link = null;
+					var pictures = JSON_parse(pictures_match[1]);
+					for (var _i = 0, pictures_1 = pictures; _i < pictures_1.length; _i++) {
+						var picture = pictures_1[_i];
+						var picture_url = host_match[1] + "/" + album_match[1] + "/0243/" + picture.filename;
+						var is_current = false;
+						if (picture.key === id) {
+							is_current = true;
+							our_link = picture_url;
+						}
+						album_links.push({
+							url: picture_url,
+							is_current: is_current
+						});
+					}
+					if (!our_link) {
+						console_warn(cache_key, "Unable to find current picture in", { album_links: album_links, pictures: pictures, our_link: our_link });
+						return done(null, false);
+					}
+					return done({
+						url: our_link,
+						album_info: {
+							type: "links",
+							links: album_links
+						}
+					}, 6 * 60 * 60);
+					return done(null, false);
+				}
+			});
+			if (newsrc)
+				return newsrc;
+			return src
+				.replace(/(\/img\/+upload\/.*_)m_b\./, "$1l_b.")
+				.replace(/(\/img\/+upload\/.*\/)[0-9]+(\/+[^/]+_)s_u?b\./, "$10243$2m_b.");
+		}
+		if (domain_nowww === "mytheresa.com") {
+			// thanks to anonymous for reporting:
+			// width/height/quality (0/0/0 doesn't work)
+			return src.replace(/(\/image\/+)[0-9]+\/+[0-9]+\/+[0-9]+\/+/, "$11/0/0/");
+		}
+		if (domain === "hrd-live.cdn.scayle.cloud" && string_indexof(src, "/images/") >= 0) {
+			// thanks to anonymous for reporting:
+			return src.replace(/^([^?#]+)(?:[?#].*)?$/, "$1?width=0&quality=100");
 		}
 		// -- general rules --
 		if (src.match(/\/ImageGen\.ashx\?/)) {
@@ -101565,18 +101679,20 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		}
 		var url_domain = url.replace(/^([a-z]+:\/\/[^/]*).*?$/, "$1");
 		var headers = obj[0].headers;
-		if (!headers || Object.keys(headers).length === 0) {
+		// do this in finalize_imu_headers instead, because do_download sometimes fails when referer is not set
+		/*if (!headers || Object.keys(headers).length === 0) {
 			var referer_host = window.location.href;
 			if (!/^https?:\/\//.test(referer_host)) // e.g. file://
 				referer_host = "";
+
 			headers = {
 				//"Origin": url_domain,
 				"Referer": referer_host
 			};
 		} else if (!headers.Origin && !headers.origin) {
 			//headers.Origin = url_domain;
-		}
-		headers = finalize_imu_headers(headers);
+		}*/
+		headers = finalize_imu_headers(headers, obj[0]);
 		var handled = false;
 		var onload_cb = function(resp) {
 			if (handled) {
