@@ -32000,9 +32000,20 @@ var $$IMU_EXPORT$$;
 			// thanks to anonymous for reporting:
 			(domain === "media.i.allsaints.com" && /\/image\/+list\//.test(src)) ||
 			// thanks to anonymous for reporting:
-			(domain === "media.thereformation.com" && /\/image\/+upload\//.test(src)) ||
+			((domain === "media.thereformation.com" ||
+			  // thanks to anonymous for reporting:
+			  domain === "bc.gmg.io") && /\/image\/+upload\//.test(src)) ||
 			// thanks to karpuzikov on github: https://github.com/qsniyg/maxurl/issues/1066
 			domain === "resource.logitechg.com") {
+			let baseobj = {
+				url: src
+			};
+
+			if (domain === "bc.gmg.io") {
+				baseobj.head_wrong_contentlength = true;
+				baseobj.head_wrong_contenttype = true;
+			}
+
 			newsrc = src
 				.replace(/%2C/g, ",")
 				.replace(/\/if_(?:else|[^/_,]+_(?:eq|[gl]te?)_[^/_,]+),[^/]+\//, "/")
@@ -32015,19 +32026,25 @@ var $$IMU_EXPORT$$;
 				.replace(/\/private\/+t_[-0-9_]+\//, "/private/f_png/") // img.olympicchannel.com
 				.replace(/\/v[0-9]{10}\//, "/")
 				.replace(/\/image\/+upload\/+t_[^/]*\//, "/image/upload/");
-			if (newsrc !== src)
-				return newsrc;
+			if (newsrc !== src) {
+				baseobj.url = newsrc;
+				return baseobj;
+			}
 
 			// breaks tou.tv
 			newsrc = src
 				.replace(/\/v[0-9]+\//, "/");
-			if (newsrc !== src)
-				return newsrc;
+			if (newsrc !== src) {
+				baseobj.url = newsrc;
+				return baseobj;
+			}
 
 			// thanks to jonestly on discord:
 			newsrc = src.replace(/\.webp(?:[?#].*)?$/, ".png");
-			if (newsrc !== src)
-				return newsrc;
+			if (newsrc !== src) {
+				baseobj.url = newsrc;
+				return baseobj;
+			}
 		}
 
 		if (domain === "image.kkday.com") {
@@ -108647,6 +108664,11 @@ var $$IMU_EXPORT$$;
 		if (domain === "hrd-live.cdn.scayle.cloud" && string_indexof(src, "/images/") >= 0) {
 			// thanks to anonymous for reporting:
 			return src.replace(/^([^?#]+)(?:[?#].*)?$/, "$1?width=0&quality=100");
+		}
+
+		if (domain === "imageservice.sky.com") {
+			// thanks to anonymous for reporting:
+			return src.replace(/(\/uuid\/+[-0-9a-f]{10,}\/+[^/]+\/+)[0-9]+(?:[?#].*)?$/, "$10");
 		}
 
 
