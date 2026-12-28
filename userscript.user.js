@@ -60803,8 +60803,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 		if (domain === "d2l930y2yx77uc.cloudfront.net" ||
 			// thanks to anonymous for reporting:
 			domain === "assets.st-note.com") {
+			// https://assets.st-note.com/img/1671440382052-gL9BnZd7P1.png?width=800 -- 403 if not loaded through <img>
+			//   https://d2l930y2yx77uc.cloudfront.net/img/1671440382052-gL9BnZd7P1.png
 			return src
-				.replace(/(:\/\/[^/]+\/+img\/+[0-9]+-[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "$1")
+				.replace(/:\/\/[^/]+(\/+img\/+[0-9]+-[0-9a-zA-Z]+\.[a-z]+)(?:[?#].*)?$/, "://d2l930y2yx77uc.cloudfront.net$1")
 				.replace(/(\/production\/+uploads\/+images\/+[0-9]+\/+)(?:[^/]*_)?([0-9a-f]+\.[^/.]*?)(?:[?#].*)?$/, "$1$2");
 		}
 		if (domain === "d1jo5b1m9v3ic.cloudfront.net") {
